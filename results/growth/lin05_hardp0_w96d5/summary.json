@@ -1,0 +1,19 @@
+{
+  "name": "lin05_hardp0_w96d5",
+  "description": "BO runner-up 96 x 5: hard IC map with exact p(0), a0 = 0.05, t <= 12",
+  "epochs": 2500,
+  "lbfgs_iters": 0,
+  "wall_s": 2505.498608112335,
+  "n_params": 52037,
+  "final": {
+    "total": 0.00025373602732561514,
+    "pde": 0.00025373602732561514,
+    "ic": 6.367992384973268e-32,
+    "bc": 3.73662878973172e-111
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ]
+}

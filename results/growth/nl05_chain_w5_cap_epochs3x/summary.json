@@ -1,0 +1,133 @@
+{
+  "name": "nl05_chain_w5_cap_epochs3x",
+  "windows": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    17.5,
+    20.0
+  ],
+  "epochs": 13500,
+  "lbfgs_iters": 0,
+  "wall_s": 53891.149003982544,
+  "n_params": 135301,
+  "final": {
+    "total": 0.014299547543602102,
+    "pde": 0.014299547543602102,
+    "ic": 0.0,
+    "bc": 6.017256852101516e-91
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 5.0,
+      "name": "nl05_chain_w5_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8004.53489112854,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0009989012081925814,
+        "pde": 0.0009989012081925814,
+        "ic": 6.066538258546775e-32,
+        "bc": 3.4754084802898036e-100
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 5.0,
+      "t_max": 10.0,
+      "name": "nl05_chain_w5_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 9097.417274236679,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0029698785921153745,
+        "pde": 0.0029698785921153745,
+        "ic": 0.0,
+        "bc": 1.785877546056963e-99
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 10.0,
+      "t_max": 15.0,
+      "name": "nl05_chain_w5_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 13612.948612213135,
+      "n_params": 135301,
+      "final": {
+        "total": 0.012335559629496444,
+        "pde": 0.012335559629496444,
+        "ic": 0.0,
+        "bc": 5.923867244932541e-98
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 3,
+      "t_min": 15.0,
+      "t_max": 17.5,
+      "name": "nl05_chain_w5_cap_epochs3x_w03",
+      "description": "+ FP64: all enhancements",
+      "epochs": 4500,
+      "lbfgs_iters": 0,
+      "wall_s": 14309.163840293884,
+      "n_params": 135301,
+      "final": {
+        "total": 0.010403847975127549,
+        "pde": 0.010403847975127549,
+        "ic": 0.0,
+        "bc": 1.921593853576662e-95
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 4,
+      "t_min": 17.5,
+      "t_max": 20.0,
+      "name": "nl05_chain_w5_cap_epochs3x_w04",
+      "description": "+ FP64: all enhancements",
+      "epochs": 4500,
+      "lbfgs_iters": 0,
+      "wall_s": 8867.084386110306,
+      "n_params": 135301,
+      "final": {
+        "total": 0.014299547543602102,
+        "pde": 0.014299547543602102,
+        "ic": 0.0,
+        "bc": 6.017256852101516e-91
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+folder,npts,case,ranks,status,t_end,cycles,bench,s_per_cycle,solver_core_h,setup_s,output_s,total_core_h,role,basis
+RT_2D_mm_d212_N140,140,mm,1,invalid_dt,73.6921,3379,N140_single_t30,0.06361,0.06,3.583,5.8,0.062,result,single-mode benchmark of this grid
+RT_2D_d212_N140,140,single,1,invalid_dt,86.8314,4713,N140_single_t30,0.06361,0.083,3.583,6.9,0.086,result,single-mode benchmark of this grid
+RT_2D_mm_N280,280,mm,1,invalid_dt,74.6698,6143,N280_single_t30,0.27806,0.474,3.976,10.2,0.478,result,single-mode benchmark of this grid
+RT_2D_N280,280,single,1,invalid_dt,71.6339,5815,N280_single_t30,0.27806,0.449,3.976,9.8,0.453,result,single-mode benchmark of this grid
+RT_2D_mm_N560,560,mm,2,invalid_dt,76.8479,12278,N560_single_t30,1.0383,7.082,5.106,32.0,7.103,result,single-mode benchmark of this grid
+RT_2D_N560,560,single,2,invalid_dt,73.5015,11253,N560_single_t30,1.0383,6.491,5.106,30.7,6.511,result,single-mode benchmark of this grid
+RT_2D_mm_N1120,1120,mm,4,invalid_dt,79.6711,23049,N1120_mm_t30,2.75802,70.633,7.534,66.9,70.716,result,multi-mode benchmark of this grid
+RT_2D_N1120,1120,single,4,invalid_dt,36.6413,9697,N1120_single_t30,2.78413,29.997,7.548,28.9,30.038,continued in RT_2D_cfl0.5_N1120,single-mode benchmark of this grid
+RT_2D_cfl0.5_N1120,1120,single,4,invalid_dt,78.5799,37331,N1120_single_t30,2.78413,115.483,7.548,61.1,115.559,result,single-mode benchmark of this grid
+single_N1120 (composite),1120,single,4,invalid_dt,78.5799,37331,N1120_single_t30,2.78413,115.483,,,,"result (single mode, N1120)","CFL 1 to t = 36, then CFL 0.5"

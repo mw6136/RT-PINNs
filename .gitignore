@@ -1,0 +1,30 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# outputs of the simulations and trainings
+*.npz
+*.pt
+*.log
+/results/examples/
+/results/pyranda/
+/results/videos/
+/results/figures/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.out
+*.spl
+*.toc
+*.synctex.gz
+
+# operating system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~BROMIUM/
+.vscode/
+.idea/

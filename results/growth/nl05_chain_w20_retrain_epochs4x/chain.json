@@ -1,0 +1,18 @@
+{
+  "windows": [
+    0.0,
+    20.0,
+    40.0
+  ],
+  "epochs_per_window": [
+    1500,
+    6000
+  ],
+  "later": {
+    "model.scalar_phi_power": 1.0,
+    "train.epochs": 6000,
+    "train.lr_warmup": 200,
+    "train.pde_band_warm": 800
+  },
+  "name": "nl05_chain_w20_retrain_epochs4x"
+}

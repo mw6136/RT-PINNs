@@ -1,0 +1,119 @@
+{
+  "best": {
+    "width": 128,
+    "depth": 4,
+    "value": 0.03952724679071862,
+    "stage": "bo5",
+    "ei": 0.0006625317357886091,
+    "pred_mean": 0.08611121572324176,
+    "pred_std": 0.013405122732969142,
+    "failed": false
+  },
+  "history": [
+    {
+      "width": 32,
+      "depth": 2,
+      "value": 0.25647115143472926,
+      "stage": "init",
+      "failed": false
+    },
+    {
+      "width": 256,
+      "depth": 10,
+      "value": 0.25215385817881014,
+      "stage": "init",
+      "failed": false
+    },
+    {
+      "width": 32,
+      "depth": 10,
+      "value": 0.32665599025569464,
+      "stage": "init",
+      "failed": false
+    },
+    {
+      "width": 256,
+      "depth": 2,
+      "value": 0.09607595466682524,
+      "stage": "init",
+      "failed": false
+    },
+    {
+      "width": 128,
+      "depth": 6,
+      "value": 0.09246996189170004,
+      "stage": "init",
+      "failed": false
+    },
+    {
+      "width": 192,
+      "depth": 3,
+      "value": 0.07920581062306647,
+      "stage": "bo0",
+      "ei": 0.015989582182108504,
+      "pred_mean": 0.09856996891124373,
+      "pred_std": 0.05803946357545242,
+      "failed": false
+    },
+    {
+      "width": 128,
+      "depth": 2,
+      "value": 0.11455420685233864,
+      "stage": "bo1",
+      "ei": 0.015496097654685063,
+      "pred_mean": 0.07478988422038814,
+      "pred_std": 0.045499321262085474,
+      "failed": false
+    },
+    {
+      "width": 256,
+      "depth": 5,
+      "value": 0.14756554042416792,
+      "stage": "bo2",
+      "ei": 0.011777783609235204,
+      "pred_mean": 0.06878139587940842,
+      "pred_std": 0.028987493471653365,
+      "failed": false
+    },
+    {
+      "width": 96,
+      "depth": 10,
+      "value": 0.20069943857744502,
+      "stage": "bo3",
+      "ei": 0.004233253593400661,
+      "pred_mean": 0.1309932991334089,
+      "pred_std": 0.05787867169623516,
+      "failed": false
+    },
+    {
+      "width": 192,
+      "depth": 2,
+      "value": 0.09334154573707004,
+      "stage": "bo4",
+      "ei": 0.0006067642260503669,
+      "pred_mean": 0.07900020200347882,
+      "pred_std": 0.008884580201089766,
+      "failed": false
+    },
+    {
+      "width": 128,
+      "depth": 4,
+      "value": 0.03952724679071862,
+      "stage": "bo5",
+      "ei": 0.0006625317357886091,
+      "pred_mean": 0.08611121572324176,
+      "pred_std": 0.013405122732969142,
+      "failed": false
+    },
+    {
+      "width": 96,
+      "depth": 5,
+      "value": 0.05950260302914261,
+      "stage": "bo6",
+      "ei": 0.001370206793230681,
+      "pred_mean": 0.06204089157263801,
+      "pred_std": 0.026306129518823846,
+      "failed": false
+    }
+  ]
+}

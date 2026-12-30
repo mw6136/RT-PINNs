@@ -1,0 +1,114 @@
+\documentclass{iwpctm}
+
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{endnotes}
+\hypersetup{pdfauthor={Michael D. Walker}}
+
+
+\title{A Physics-Informed Neural Network for Compressible Rayleigh-Taylor Mixing}
+
+\author{
+    Michael D. Walker,\thanks{Corresponding author: michael.walker@princeton.edu} $^{\,}$
+    S. Trevor Fush, \&
+    Michael E. Mueller 
+    \\ \small Princeton University, USA
+}
+
+\begin{document}
+
+\maketitle
+\vspace{-0.9cm}
+\begin{abstract} 
+This study investigates the capability of Physics-Informed Neural Networks (PINNs) to reproduce the two-dimensional, compressible Rayleigh-Taylor instability. A deep feed-forward neural network is trained for the compressible Navier-Stokes equations without labeled data, relying solely on a composite loss function derived from the governing partial differential equations (PDEs) and associated initial and boundary conditions. The PINN results are benchmarked against \texttt{Miranda}, a high-order finite-difference implicit Large Eddy Simulation (iLES) solver. While the PINN successfully captures the linear growth phase and large-scale mean flow features, it fails to resolve the fine-scale turbulent structures characteristic of high Reynolds number mixing. This limitation is attributed to the ``spectral bias'' of fully connected neural networks, which preferentially learn low-frequency components. Consequently, the PINN behaves analogously to a flow with artificially high viscosity.
+\end{abstract}
+
+\section{Introduction}
+
+Buoyancy-driven Rayleigh-Taylor Instability (RTI) occurs when a less dense fluid is continuously accelerated towards a more dense fluid, a result of the conversion of gravitational potential energy into kinetic energy. This mixing is fundamental to processes ranging from Type 1a supernovae and geological flows to inertial confinement fusion (\cite{Zhou2017_1}). Accurately predicting the mixing layer growth and transition to turbulence is a classical challenge in computational fluid dynamics.
+
+Traditional grid-based methods, such as high-order finite-difference schemes, are computationally expensive for high-resolution turbulent flows. Physics-Informed Neural Networks (PINNs, \cite{Raissi2019}) offer a mesh-free paradigm by encoding the governing equations directly into the loss function of a neural network. However, resolving multi-scale phenomena like turbulence remains difficult. Neural networks exhibit ``spectral bias'' (\cite{Rahaman2019}), converging slowly on high-frequency solution components. This work assesses whether a standard PINN can capture compressible RTI physics by comparing the results against \texttt{Miranda} (\cite{Cook2007,pyrandaCode}), a high-order finite-difference iLES solver. RTI provides a compelling test problem to investigate whether the PINNs can at least capture the early-stage linear growth and subsequent mean flow characteristics, such as the mixing layer growth rate and mixture fraction profiles, even if they fail to resolve later-stage turbulence.
+
+\section{Methodology}
+
+\subsection{Governing equations}
+
+The analysis considers the 2-D compressible multi-component Navier-Stokes equations for density $\rho$, velocity $\mathbf{u} = (u,v)$, pressure $p$, and species mass fractions $Y_k$. Two miscible species ($N_s=2$) are considered: a heavy fluid $Y_h$ and a light fluid $Y_\ell$, with calorically perfect monoatomic gas properties (i.e., $\gamma = 5/3$). The conservation laws for an inviscid, adiabatic flow are:
+{\small\begin{align*}
+    \frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{u}) = 0 \quad ; \quad 
+    \frac{\partial \rho Y_k}{\partial t} + \nabla \cdot \left(\rho Y_k \mathbf{u} \right) = 0, \quad k=1, \dots, N_s \\
+\end{align*}}
+\vspace{-1.0cm}
+{\small\begin{align*}
+    \frac{\partial \rho \mathbf{u}}{\partial t} + \nabla \cdot \left(\rho \mathbf{uu} + p \bm{\delta} \right) &= \rho \mathbf{g} \\
+    \frac{\partial E_t}{\partial t} + \nabla \cdot \left[\left(E_t + p \right) \mathbf{u} \right] &= \rho \mathbf{g} \cdot \mathbf{u}
+\end{align*}}where $E_t = p /(\gamma - 1) + \rho \mathbf{u} \mathbf{u} / 2$ is total energy, $\bm{\delta}$ is the Kronecker delta, and $\mathbf{g}$ is gravitational acceleration. Small artificial viscosities and diffusivities are used for numerical stability in the iLES comparison. 
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{Figures/IC_collocation.png}
+%     \caption{(left) Initial conditions for the Rayleigh-Taylor instability simulation; (right) Initial generation of training (collocation) points, then resampled every 1,000 epochs ($N_\mathrm{PDE} = 25,000$: interior points, $N_\mathrm{IC} = 10,000$, $N_\mathrm{BC} = 7500$: both wall and periodic boundaries)}
+%     \label{fig:IC_loss}
+% \end{figure}
+\subsection{PINN framework}
+
+The solution is approximated by a fully connected feed-forward neural network $\mathcal{N}(t, x, y; w_i)$, which outputs the primitive variables $\phi \in (\rho, u, v, p, Y_h)$. Positivity is enforced by predicting latent variables $\ln \rho, \ln p$, and using a sigmoid activation for $Y_h$. The network is trained by minimizing the squared error loss $\mathcal{L}$ comprising the PDE residuals, initial conditions (IC), and boundary conditions (BC):
+\begin{equation}
+    \mathcal{L} = \bm{\omega}_{\mathrm{PDE}} \mathcal{L}_\mathrm{{PDE}} + \bm{\omega}_{\mathrm{IC}} \mathcal{L}_{\mathrm{IC}} + \bm{\bm{\omega}}_{\mathrm{BC}} \mathcal{L}_{\mathrm{BC}} \; .
+\end{equation}
+The PDE residuals $f$ are computed via automatic differentiation. The total PDE loss is the sum of squared residuals over $N$ collocation (training) points %(shown in Figure~\ref{fig:IC_loss})
+: {\small $\mathcal{L}_\mathrm{PDE} = \sum_{N} ( f_\mathrm{mass}^2 + f_\mathrm{species}^2 + f_{\mathrm{mom},x}^2 + f_{\mathrm{mom},y}^2 + f_\mathrm{energy}^2 )$}.
+
+\subsection{Implementation details}
+
+The instability is initialized in a dimensionless domain $L_x = 2.8 \pi, L_y = 2\pi$ with gravity $g_x = -0.01$%, shown in Figure~\ref{fig:IC_loss}
+. $\mathcal{L}_{\mathrm{BC}}$ is computed as the sum of squared primitive variables' difference from the boundary conditions (no-slip/no-penetration in $x$, periodic in $y$). The initial interface is perturbed by a sinusoid $\eta(y) = 0.5 \sin(4y) + L_x/2$ and diffused with a hyperbolic tangent profile. The Atwood number is $\mathrm{A_t} \equiv (\rho_h - \rho_\ell) / (\rho_h + \rho_\ell) = 0.5$. $\mathcal{L}_{\mathrm{IC}}$ is computed as the sum of squared primitive variables' departure from the initially quiescent state $\mathbf{u}_0 = 0$ and analytic pressure and density profiles at hydrostatic equilibrium.
+\begin{itemize}[leftmargin=*,noitemsep]
+    \item \textbf{Architecture:} 8 hidden layers, 128 neurons each, totaling 116,741 trainable parameters at a total size of 0.48 MB. The hyperbolic tangent ($\tanh$) activation function is infinitely differentiable, precise for computing the derivatives required by PDE residuals. The architecture was chosen as a standard baseline derived from \cite{Raissi2019}. It provides sufficient depth to model the non-linearities of the governing equations while remaining computationally manageable. Optimization plateaus indicate that network capacity is not limiting. The network was implemented\footnote{The code library for this implementation is available at the repository: \texttt{\href{https://github.com/mw6136/RT-PINNs}{https://github.com/mw6136/RT-PINNs}}.} in \texttt{PyTorch} (\cite{Bafghi2023}).
+    \item \textbf{Training:} Optimization used \texttt{Adam} with an initial learning rate of $1 \times 10^{-4}$. Training required approximately 100,000 epochs, as shown in Figure~\ref{fig:loss_evo} and 6-8 hours of wall-time on one Intel Sapphire Rapids CPU node with 4 NVIDIA A100 GPUs ($\approx$10$\times$ GPU acceleration). The cost is dominated by the automatic differentiation graph traversal for derivatives. Collocation (training) points were generated with Latin Hypercube sampling (interior: $N_\mathrm{PDE} = 25,000$, initial condition: $N_\mathrm{IC} = 10,000$, wall and periodic boundary: $N_\mathrm{BC} = 7500$) and resampled every 1,000 epochs. Loss weights were dynamically adjusted to prioritize the PDE loss ($\bm{\omega}_\mathrm{PDE}, \bm{\omega}_\mathrm{IC}, \bm{\omega}_\mathrm{BC} = 10.0$) after 10,000 epochs of initial boundary fitting.
+    \item \textbf{Benchmark:} Verification data was generated on a $256 \times 256$ grid using \texttt{Miranda}, a 10th-order compact finite-difference iLES solver with localized artificial diffusivity for stability (\cite{Cook2007,pyrandaCode}).
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \vspace{-1.0cm}
+    \includegraphics[width=0.85\textwidth]{Figures/Loss_Evolution_crop.png}
+    \caption{Evolution of the constituent loss terms (PDE, IC, BC) and Total Loss over 100,000 epochs. Note the rapid convergence of BCs contrasted with the slow, plateauing decay of the PDE loss, indicative of the optimization difficulty in the domain interior. Collocation points were resampled every 1,000 epochs for generalization, causing sharp increases in error in some instances.}
+    \label{fig:loss_evo}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Figures/time_evolution_med-res.png}
+    \caption{Instantaneous profiles of mixture and flow variables averaged over the domain in the periodic direction. Black lines show the broadening of the mixing layer in time. With the PINN's prediction (green) at late time, the interface remains coherent but highly diffusive.}
+    \label{fig:comparison}
+\end{figure}
+\vspace{-0.2cm}
+\section{Results}
+
+\subsection{Flow field comparison}
+Figure~\ref{fig:comparison} compares the evolution of the density field and flow variables averaged in $y$ (periodic direction). Shown are profiles every $t=10$ [sec] from \texttt{Miranda} and the final value captured by the PINN over $t \in [0,100]$ seconds. The mixing ratio ($\theta \in \left[0,1\right]$, $\theta = 0$ fully segregated, $\theta = 1$ fully mixed) is calculated as $\theta(t) = 1 - 4\int\overline{Y_h Y_\ell} \, \mathrm{d} x / h(t)$. \texttt{Miranda} resolves fine-scale turbulent structures and secondary vortices. In contrast, the PINN captures the global symmetry and stratification, %and the positions of the bubble and spike tips,
+but produces a highly diffused solution. The vorticity field analysis (not shown) confirms that the PINN captures the shear layers at the bubble-spike interface but lacks small-scale vortices. This supports the spectral bias hypothesis; the network acts as a low-pass filter, effectively simulating a flow with high artificial viscosity.
+
+\begin{figure}[h!]
+    \centering
+    \vspace{-0.9cm}
+    \includegraphics[width=0.67\linewidth]{Figures/RTI_Mixing_Height_correct.pdf}
+    \caption{Mixing width $h(t)$ predicted by the PINN compared to iLES and theoretical growth ($h \sim t^2$). $\alpha = 0.055$ is a typical value for the ``self-similarity'' parameter in 2-D RTI. The perturbation wavelength $\lambda_0 = L_x / 4$ is used for normalization.}
+    \label{fig:mixing}
+\end{figure}
+\vspace{-0.15cm}
+\subsection{Growth rate}
+Despite the lack of fine-scale resolution, the PINN accurately predicts macroscopic parameters. The mixing layer width $h(t) = 4 \int \overline{Y_h} (1-\overline{Y_h}) \, \mathrm{d}x$ is compared in Figure~\ref{fig:mixing}. The PINN prediction follows the theoretical quadratic growth $h \approx \alpha \mathrm{A_t} g t^2$ (\cite{Cook2004}), indicating that the PINN captures the fundamental energy conversion driving the instability. However, the iLES results show a much more clear transition between growth regimes (exponential, drag-dominant, and turbulent, self-similar growth).
+
+\section{Conclusion}
+
+This work demonstrates that, while standard PINNs can represent the compressible Navier-Stokes equations and capture the macro-scale dynamics of Rayleigh-Taylor instability, the method struggles to resolve the high-frequency spectrum required for turbulence. The resulting solution resembles an ensemble-averaged flow. Future work to make PINNs viable for high-fidelity simulations of turbulence must incorporate spectral bias mitigation strategies, such as Fourier feature mapping or multi-scale network architectures.
+
+\section*{Acknowledgments}
+
+This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of Advanced Scientific Computing Research, Department of Energy Computational Science Graduate Fellowship under Award Number DE-SC0024386. The work presented was substantially performed using the Research Computing resources at Princeton University.
+
+\bibliographystyle{abbrvnat}
+
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,133 @@
+{
+  "name": "nl05_chain_w5_cap_points2x",
+  "windows": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    17.5,
+    20.0
+  ],
+  "epochs": 7500,
+  "lbfgs_iters": 0,
+  "wall_s": 45208.06927752495,
+  "n_params": 135301,
+  "final": {
+    "total": 0.03546160373679909,
+    "pde": 0.03546160373679909,
+    "ic": 0.0,
+    "bc": 5.86166378737156e-93
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 5.0,
+      "name": "nl05_chain_w5_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8004.53489112854,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0009989012081925814,
+        "pde": 0.0009989012081925814,
+        "ic": 6.066538258546775e-32,
+        "bc": 3.4754084802898036e-100
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 5.0,
+      "t_max": 10.0,
+      "name": "nl05_chain_w5_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 9097.417274236679,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0029698785921153745,
+        "pde": 0.0029698785921153745,
+        "ic": 0.0,
+        "bc": 1.785877546056963e-99
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 10.0,
+      "t_max": 15.0,
+      "name": "nl05_chain_w5_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 13612.948612213135,
+      "n_params": 135301,
+      "final": {
+        "total": 0.012335559629496444,
+        "pde": 0.012335559629496444,
+        "ic": 0.0,
+        "bc": 5.923867244932541e-98
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 3,
+      "t_min": 15.0,
+      "t_max": 17.5,
+      "name": "nl05_chain_w5_cap_points2x_w03",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 7835.329528093338,
+      "n_params": 135301,
+      "final": {
+        "total": 0.024924005306763766,
+        "pde": 0.024924005306763766,
+        "ic": 0.0,
+        "bc": 4.716432213968643e-95
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 4,
+      "t_min": 17.5,
+      "t_max": 20.0,
+      "name": "nl05_chain_w5_cap_points2x_w04",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6657.838971853256,
+      "n_params": 135301,
+      "final": {
+        "total": 0.03546160373679909,
+        "pde": 0.03546160373679909,
+        "ic": 0.0,
+        "bc": 5.86166378737156e-93
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

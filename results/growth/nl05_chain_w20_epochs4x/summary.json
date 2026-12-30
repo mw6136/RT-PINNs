@@ -1,0 +1,87 @@
+{
+  "name": "nl05_chain_w20_epochs4x",
+  "windows": [
+    0.0,
+    20.0,
+    25.0,
+    30.0
+  ],
+  "epochs": 9000,
+  "lbfgs_iters": 0,
+  "wall_s": 31952.357882261276,
+  "n_params": 135301,
+  "final": {
+    "total": 0.1429696683288715,
+    "pde": 0.1429696683288715,
+    "ic": 0.0,
+    "bc": 1.2148171791905498e-73
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 20.0,
+      "name": "nl05_chain_w20_epochs4x_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 6000,
+      "lbfgs_iters": 0,
+      "wall_s": 21741.017627239227,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0023401242637216125,
+        "pde": 0.0023401242637216125,
+        "ic": 6.066538258546775e-32,
+        "bc": 1.4874253287723596e-99
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 20.0,
+      "t_max": 25.0,
+      "name": "nl05_chain_w20_epochs4x_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 4813.133026123047,
+      "n_params": 135301,
+      "final": {
+        "total": 0.07095824998539015,
+        "pde": 0.07095824998539015,
+        "ic": 0.0,
+        "bc": 1.8891844426618803e-90
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 25.0,
+      "t_max": 30.0,
+      "name": "nl05_chain_w20_epochs4x_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 5398.207228899002,
+      "n_params": 135301,
+      "final": {
+        "total": 0.1429696683288715,
+        "pde": 0.1429696683288715,
+        "ic": 0.0,
+        "bc": 1.2148171791905498e-73
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

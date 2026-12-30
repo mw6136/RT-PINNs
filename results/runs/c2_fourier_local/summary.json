@@ -1,0 +1,19 @@
+{
+  "name": "c2_fourier_local",
+  "description": "+ Fourier features, exact periodicity in y",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 4867.055683851242,
+  "n_params": 133253,
+  "final": {
+    "total": 0.6176173090934753,
+    "pde": 0.040369316935539246,
+    "ic": 0.019766949117183685,
+    "bc": 0.0016254676738753915
+  },
+  "weights": [
+    10.0,
+    10.0,
+    10.0
+  ]
+}

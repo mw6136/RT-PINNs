@@ -1,0 +1,49 @@
+{
+  "modes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "learn_delta": true,
+  "delta_init_factor": 2.0,
+  "coef_scale": 0.1,
+  "init_amp": 0.001,
+  "lr_ic": 0.005,
+  "lr_delta": 0.001,
+  "clip_ic": 1.0,
+  "freeze_frac": 0.05,
+  "reg": 0.0001,
+  "data_type": "field",
+  "obs_times": [
+    3.0,
+    6.0,
+    9.0,
+    12.0
+  ],
+  "n_data": 2048,
+  "n_profile": 128,
+  "band_frac_data": 0.7,
+  "ny_quad": 32,
+  "nx_quad": 256,
+  "noise": 0.05,
+  "w_data": 10.0,
+  "ic_resample_every": 100,
+  "truth": "twin",
+  "truth_path": "results/growth/lin05_hardp0",
+  "seed": 0,
+  "nominal_mode": 4,
+  "theta_init": "random",
+  "lr_ic_schedule": "cosine",
+  "ic_warm_frac": 0.05,
+  "delta_range": [
+    0.125,
+    4.0
+  ],
+  "p0_nx": 4097,
+  "p0_nq": 256
+}

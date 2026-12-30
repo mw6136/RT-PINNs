@@ -1,0 +1,64 @@
+{
+  "name": "nl05_chain_w20_retrain_points2x",
+  "windows": [
+    0.0,
+    20.0,
+    40.0
+  ],
+  "epochs": 3000,
+  "lbfgs_iters": 0,
+  "wall_s": 13087.263752222061,
+  "n_params": 135301,
+  "final": {
+    "total": 0.0495700039461868,
+    "pde": 0.0495700039461868,
+    "ic": 0.0,
+    "bc": 2.0981400652216567e-56
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 20.0,
+      "name": "nl05_chain_w20_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 3993.46471619606,
+      "n_params": 135301,
+      "final": {
+        "total": 0.018341651610607614,
+        "pde": 0.018341651610607614,
+        "ic": 6.066538258546775e-32,
+        "bc": 9.900995579975672e-96
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 20.0,
+      "t_max": 40.0,
+      "name": "nl05_chain_w20_retrain_points2x_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 9093.799036026001,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0495700039461868,
+        "pde": 0.0495700039461868,
+        "ic": 0.0,
+        "bc": 2.0981400652216567e-56
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

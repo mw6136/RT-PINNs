@@ -1,0 +1,22 @@
+{
+  "name": "nl05_hardp0_time_t20",
+  "description": "hard IC map with exact p(0), time-ordered, single mode a0 = 0.5, t <= 20",
+  "epochs": 2500,
+  "lbfgs_iters": 0,
+  "wall_s": 4042.5457282066345,
+  "n_params": 135301,
+  "final": {
+    "total": 0.026615291516664665,
+    "pde": 0.026615291516664665,
+    "ic": 6.066538258546775e-32,
+    "bc": 1.9675867475567644e-95
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "causal_eps_rel": 0.08,
+  "frozen_loss": 0.09819444522902762,
+  "causal_eps": 0.8147100359232021
+}

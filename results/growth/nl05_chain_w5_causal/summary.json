@@ -1,0 +1,156 @@
+{
+  "name": "nl05_chain_w5_causal",
+  "windows": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0
+  ],
+  "epochs": 9000,
+  "lbfgs_iters": 0,
+  "wall_s": 37132.909496068954,
+  "n_params": 135301,
+  "final": {
+    "total": 343.20156122010576,
+    "pde": 343.20156122010576,
+    "ic": 0.0,
+    "bc": 3.6789173749656515e-57
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 5.0,
+      "name": "nl05_chain_w5_causal_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6148.508150339127,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0010682198400144695,
+        "pde": 0.0010682198400144695,
+        "ic": 6.066538258546775e-32,
+        "bc": 2.778810324355069e-100
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 5.0,
+      "t_max": 10.0,
+      "name": "nl05_chain_w5_causal_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 5589.2507083415985,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0031803220658075688,
+        "pde": 0.0031803220658075688,
+        "ic": 0.0,
+        "bc": 6.379454703105994e-100
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 10.0,
+      "t_max": 15.0,
+      "name": "nl05_chain_w5_causal_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 5247.871984004974,
+      "n_params": 135301,
+      "final": {
+        "total": 0.011689305438529026,
+        "pde": 0.011689305438529026,
+        "ic": 0.0,
+        "bc": 2.4388620201973848e-99
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 3,
+      "t_min": 15.0,
+      "t_max": 20.0,
+      "name": "nl05_chain_w5_causal_w03",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6128.470634698868,
+      "n_params": 135301,
+      "final": {
+        "total": 0.024585412323250573,
+        "pde": 0.024585412323250573,
+        "ic": 0.0,
+        "bc": 4.7482701329666625e-95
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 4,
+      "t_min": 20.0,
+      "t_max": 25.0,
+      "name": "nl05_chain_w5_causal_w04",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 7131.36829161644,
+      "n_params": 135301,
+      "final": {
+        "total": 0.02915508638494078,
+        "pde": 0.02915508638494078,
+        "ic": 0.0,
+        "bc": 4.401938517298777e-86
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 5,
+      "t_min": 25.0,
+      "t_max": 30.0,
+      "name": "nl05_chain_w5_causal_w05",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6887.439727067947,
+      "n_params": 135301,
+      "final": {
+        "total": 343.20156122010576,
+        "pde": 343.20156122010576,
+        "ic": 0.0,
+        "bc": 3.6789173749656515e-57
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "mm_hardp0",
+  "description": "hard IC map with exact p(0), modes 2, 3, 5, 7, t <= 30, uniform-in-time loss",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 8164.566720724106,
+  "n_params": 135301,
+  "final": {
+    "total": 0.004658200880805294,
+    "pde": 0.004658200880805294,
+    "ic": 5.918489665379898e-32,
+    "bc": 6.824556785275952e-108
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ]
+}

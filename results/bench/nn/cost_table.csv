@@ -1,0 +1,122 @@
+path,role,status,class,basis,quality,threads,epochs,lbfgs_iters,step_s,s_per_epoch_allin,wall_h,core_h
+results/growth/nl05_chain_w20/w00,forward_chain,finished,fwd_ref_t3,measured,clean,3,1500,0,1.1496352128205427,1.2094873624863982,0.5039530677026659,1.5118592031079978
+results/growth/nl05_chain_w20/w01,forward_chain,finished,fwd_ref_k1_t3,measured,clean,3,1500,0,1.1698407782050475,1.31653997539651,0.5485583230818791,1.6456749692456374
+results/growth/nl05_chain_w20/w02,forward_chain,finished,fwd_ref_k2_t3,measured,flagged,3,1500,0,1.3214260102667583,1.5659566464748562,0.6524819360311901,1.9574458080935704
+results/growth/nl05_chain_w20/w03,forward_chain,finished,fwd_ref_k3_t3,measured,flagged,3,1500,0,1.3486564666814864,1.6746486727033592,0.6977702802930663,2.093310840879199
+results/growth/nl05_chain_w20/w04,forward_chain,finished,fwd_ref_k4_t3,measured,clean,3,1500,0,1.1695835722221766,1.4449855803295426,0.6020773251373094,1.8062319754119283
+results/growth/mm_chain/w00,forward_chain,finished,fwd_p4096_t3,measured,clean,3,1000,0,0.9324574076928958,0.9741252441621729,0.2705903456006036,0.8117710368018108
+results/growth/mm_chain/w01,forward_chain,finished,fwd_p4096_k1_t3,measured,clean,3,1000,0,0.8997960205123468,0.9929378051803013,0.27581605699452816,0.8274481709835844
+results/growth/mm_chain/w02,forward_chain,finished,fwd_p4096_k2_t3,measured,clean,3,1000,0,0.9299670025633159,1.0802532505530376,0.30007034737584376,0.9002110421275313
+results/growth/mm_chain/w03,forward_chain,finished,fwd_p4096_k3_t3,measured,clean,3,1000,0,0.9184075974350353,1.119924826345496,0.3110902295404156,0.9332706886212467
+results/growth/mm_chain/w04,forward_chain,finished,fwd_p4096_k4_t3,measured,clean,3,1000,0,0.9279662589736594,1.186284854138037,0.3295235705938992,0.9885707117816976
+results/growth/mm_chain/w05,forward_chain,finished,fwd_p4096_k5_t3,measured,clean,3,1000,0,0.9100228166649618,1.2540948164983838,0.3483596712495511,1.0450790137486532
+results/growth/nl05_chain_w20_retrain_points2x/w01,chain_experiment,finished,fwd_p12288_k1_t2,measured,clean,2,1500,0,2.7396102348846103,3.149858988191741,1.3124412450798921,2.6248824901597843
+results/growth/nl05_chain_w20_retrain_w10/w01,chain_experiment,finished,fwd_ref_k1_t2,measured,clean,2,1500,0,1.5901358592589667,1.8092400599174865,0.7538500249656194,1.5077000499312387
+results/growth/nl05_chain_w20_retrain_w10/w02,chain_experiment,finished,fwd_ref_k2_t2,measured,flagged,2,1500,0,1.6162164703720785,1.9295687198516758,0.8039869666048649,1.6079739332097298
+results/growth/nl05_chain_w20_retrain_epochs4x/w01,chain_experiment,finished,fwd_ref_k1_t2,measured,clean,2,6000,0,1.5901358592589667,1.80713589667119,3.0118931611186497,6.023786322237299
+results/growth/nl05_chain_w20_retrain_width256/w01,chain_experiment,finished,fwd_w256d8_k1_t2,measured,clean,2,1500,0,4.722428777193336,5.099444693220416,2.1247686221751736,4.249537244350347
+results/growth/nl05_chain_iles_seeded_t15/w00,fit_seed,finished,fit_seed_t1,not timed,,1,1500,0,,,,
+results/growth/nl05_chain_iles_seeded_t15/w01,chain_experiment,finished,fwd_ref_k1_t2,measured,clean,2,1500,0,1.5901358592589667,1.8092400599174865,0.7538500249656194,1.5077000499312387
+results/growth/nl05_chain_iles_seeded_t15/w02,chain_experiment,finished,fwd_ref_k2_t2,measured,flagged,2,1500,0,1.6162164703720785,1.9295687198516758,0.8039869666048649,1.6079739332097298
+results/growth/nl05_chain_iles_seeded_t15/w03,chain_experiment,finished,fwd_ref_k3_t2,measured,clean,2,1500,0,1.60852035185154,2.0435877399137037,0.8514948916307099,1.7029897832614198
+results/growth/nl05_chain_iles_seeded_t15/w04,chain_experiment,finished,fwd_ref_k4_t2,measured,flagged,2,1500,0,1.5865147222249545,2.272177571199183,0.9467406546663263,1.8934813093326526
+results/growth/nl05_chain_iles_seeded_t15/w05,chain_experiment,finished,fwd_ref_k5_t2,measured,clean,2,1500,0,1.6281179629637605,2.512314508429196,1.0467977118454983,2.0935954236909966
+results/growth/nl05_chain_iles_seeded_t15/w06,chain_experiment,finished,fwd_ref_k6_t2,measured,clean,2,1500,0,1.621175274073418,2.371658285108786,0.9881909521286608,1.9763819042573216
+results/growth/nl05_chain_w5_causal/w00,chain_experiment,finished,fwd_caus16_rcaus_t2,measured,clean,2,1500,0,1.5867441740750412,1.6728132509109095,0.697005521212879,1.394011042425758
+results/growth/nl05_chain_w5_causal/w01,chain_experiment,finished,fwd_caus16_rcaus_k1_t2,measured,clean,2,1500,0,1.602891422220704,1.8272033730948354,0.7613347387895147,1.5226694775790295
+results/growth/nl05_chain_w5_causal/w02,chain_experiment,finished,fwd_caus16_rcaus_k2_t2,derived: linear in k between measured windows 1 and 5 of fwd_caus16_rcaus_t2,flagged,2,1500,0,1.606296101851142,1.952937592896256,0.8137239970401067,1.6274479940802133
+results/growth/nl05_chain_w5_causal/w03,chain_experiment,finished,fwd_caus16_rcaus_k3_t2,derived: linear in k between measured windows 1 and 5 of fwd_caus16_rcaus_t2,flagged,2,1500,0,1.6097007814815798,2.078671812697676,0.8661132552906985,1.732226510581397
+results/growth/nl05_chain_w5_causal/w04,chain_experiment,finished,fwd_caus16_rcaus_k4_t2,derived: linear in k between measured windows 1 and 5 of fwd_caus16_rcaus_t2,flagged,2,1500,0,1.6131054611120177,2.204406032499097,0.9185025135412904,1.8370050270825808
+results/growth/nl05_chain_w5_causal/w05,chain_experiment,finished,fwd_caus16_rcaus_k5_t2,measured,clean,2,1500,0,1.6165101407424556,2.3301402523005175,0.9708917717918822,1.9417835435837645
+results/growth/nl05_chain_w20_epochs4x/w00,chain_experiment,finished,fwd_ref_t2,measured,clean,2,6000,0,1.653098572225577,1.7394735707467046,2.8991226179111744,5.798245235822349
+results/growth/nl05_chain_w20_epochs4x/w01,chain_experiment,finished,fwd_ref_k1_t2,measured,clean,2,1500,0,1.5901358592589667,1.8092400599174865,0.7538500249656194,1.5077000499312387
+results/growth/nl05_chain_w20_epochs4x/w02,chain_experiment,finished,fwd_ref_k2_t2,measured,flagged,2,1500,0,1.6162164703720785,1.9295687198516758,0.8039869666048649,1.6079739332097298
+results/growth/nl05_chain_w5/w00,forward_chain,finished,fwd_ref_t2,measured,clean,2,1500,0,1.653098572225577,1.7409040467828265,0.7253766861595111,1.4507533723190222
+results/growth/nl05_chain_w5/w01,forward_chain,finished,fwd_ref_k1_t2,measured,clean,2,1500,0,1.5901358592589667,1.8092400599174865,0.7538500249656194,1.5077000499312387
+results/growth/nl05_chain_w5/w02,forward_chain,finished,fwd_ref_k2_t2,measured,flagged,2,1500,0,1.6162164703720785,1.9295687198516758,0.8039869666048649,1.6079739332097298
+results/growth/nl05_chain_w5/w03,forward_chain,finished,fwd_ref_k3_t2,measured,clean,2,1500,0,1.60852035185154,2.0435877399137037,0.8514948916307099,1.7029897832614198
+results/growth/nl05_chain_w5/w04,forward_chain,finished,fwd_ref_k4_t2,measured,flagged,2,1500,0,1.5865147222249545,2.272177571199183,0.9467406546663263,1.8934813093326526
+results/growth/nl05_chain_w5/w05,forward_chain,finished,fwd_ref_k5_t2,measured,clean,2,1500,0,1.6281179629637605,2.512314508429196,1.0467977118454983,2.0935954236909966
+results/growth/nl05_chain_w5_cap_epochs3x/w03,chain_experiment,finished,fwd_ref_k3_t2,measured,clean,2,4500,0,1.60852035185154,2.042033477646201,2.5525418470577512,5.1050836941155024
+results/growth/nl05_chain_w5_cap_epochs3x/w04,chain_experiment,finished,fwd_ref_k4_t2,measured,flagged,2,4500,0,1.5865147222249545,2.2692988036004147,2.8366235045005186,5.673247009001037
+results/growth/nl05_chain_w5_cap_points2x/w03,chain_experiment,finished,fwd_p12288_bandnet0.5_k3_t2,measured,flagged,2,1500,0,2.75987721162748,4.219125683396469,1.7579690347485288,3.5159380694970577
+results/growth/nl05_chain_w5_cap_points2x/w04,chain_experiment,finished,fwd_p12288_bandnet0.5_k4_t2,measured,flagged,2,1500,0,2.76805209767359,4.6201048742797335,1.9250436976165555,3.850087395233111
+results/growth/mm_chain_to_wall/w06,chain_experiment,finished,fwd_p4096_k6_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9227677938445359,1.3152027984094006,0.36533411066927796,1.0960023320078338
+results/growth/mm_chain_to_wall/w07,chain_experiment,finished,fwd_p4096_k7_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9246130787160932,1.3780373610315173,0.38278815584208814,1.1483644675262645
+results/growth/mm_chain_to_wall/w08,chain_experiment,finished,fwd_p4096_k8_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9264583635876505,1.4408719236536336,0.4002422010148982,1.2007266030446946
+results/growth/mm_chain_to_wall/w09,chain_experiment,finished,fwd_p4096_k9_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9283036484592079,1.50370648627575,0.4176962461877084,1.253088738563125
+results/growth/mm_chain_to_wall/w10,chain_experiment,finished,fwd_p4096_k10_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9301489333307652,1.5665410488978666,0.4351502913605185,1.3054508740815554
+results/growth/mm_chain_to_wall/w11,chain_experiment,finished,fwd_p4096_k11_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9319942182023226,1.6293756115199831,0.45260433653332866,1.3578130095999859
+results/growth/mm_chain_to_wall/w12,chain_experiment,finished,fwd_p4096_k12_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.93383950307388,1.6922101741420994,0.47005838170613873,1.4101751451184164
+results/growth/mm_chain_to_wall/w13,chain_experiment,finished,fwd_p4096_k13_t3,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5 of fwd_p4096_t3",flagged,3,1000,0,0.9356847879454373,1.755044736764216,0.48751242687894886,1.4625372806368468
+results/growth/nl05_chain_w5_to_wall/w06,chain_experiment,finished,fwd_ref_k6_t2,measured,clean,2,1500,0,1.621175274073418,2.371658285108786,0.9881909521286608,1.9763819042573216
+results/growth/nl05_chain_w5_to_wall/w07,chain_experiment,finished,fwd_ref_k7_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.625336365679525,2.635316313034126,1.0980484637642194,2.1960969275284388
+results/growth/nl05_chain_w5_to_wall/w08,chain_experiment,finished,fwd_ref_k8_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6301619634572597,2.7721425508333986,1.1550593961805826,2.3101187923611652
+results/growth/nl05_chain_w5_to_wall/w09,chain_experiment,finished,fwd_ref_k9_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6349875612349944,2.9089687886326714,1.2120703285969463,2.4241406571938926
+results/growth/nl05_chain_w5_to_wall/w10,chain_experiment,finished,fwd_ref_k10_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6398131590127292,3.0457950264319438,1.2690812610133098,2.5381625220266195
+results/growth/nl05_chain_w5_to_wall/w11,chain_experiment,finished,fwd_ref_k11_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6446387567904641,3.182621264231216,1.3260921934296734,2.652184386859347
+results/growth/nl05_chain_w5_to_wall/w12,chain_experiment,finished,fwd_ref_k12_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6494643545681988,3.319447502030489,1.3831031258460371,2.7662062516920742
+results/growth/nl05_chain_w5_to_wall/w13,chain_experiment,finished,fwd_ref_k13_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6542899523459336,3.456273739829761,1.4401140582624004,2.8802281165248007
+results/growth/nl05_chain_w5_to_wall/w14,chain_experiment,finished,fwd_ref_k14_t2,"derived: extrapolated in k along the least-squares line through measured windows 1, 2, 3, 4, 5, 6 of fwd_ref_t2",flagged,2,1500,0,1.6591155501236683,3.593099977629033,1.4971249906787638,2.9942499813575276
+results/growth/lin01_hard,single,finished,fwd_p3072_t0s1024_bandic0.5_t3,measured,clean,3,4000,0,0.6555749871812833,0.6696193952485366,0.7440215502761518,2.2320646508284554
+results/growth/lin05_hardp0,twin,finished,fwd_p3072_t0s1024_bandic0.5_t3,measured,clean,3,2500,0,0.6555749871812833,0.6698338893391783,0.4651624231522072,1.3954872694566216
+results/growth/lin05_hardp0_w128d4,single,finished,fwd_w128d4_p3072_t0s1024_bandic0.5_t3,not timed,,3,2500,0,,,,
+results/growth/lin05_hardp0_w96d5,single,finished,fwd_w96d5_p3072_t0s1024_bandic0.5_t2,not timed,,2,2500,0,,,,
+results/growth/lin05_soft,single,finished,fwd_soft_p3072_t0s1024_bandic0.5_gn100_t3,not timed,,3,2500,0,,,,
+results/growth/mm_hardp0,single,finished,fwd_p4096_bandic0.5_t3,not timed,,3,4000,0,,,,
+results/growth/nl05_hard_t20,single,finished,fwd_p4096_t0s1024_bandic0.5_t3,not timed,,3,2500,0,,,,
+results/growth/nl05_hardp0_hzflat_t100,single,finished,fwd_ifnone_p4096_bandic0.25_caus16_rcaus_t3,not timed,,3,4000,0,,,,
+results/growth/nl05_hardp0_t20,single,finished,fwd_p4096_t0s1024_bandic0.5_t3,not timed,,3,2500,0,,,,
+results/growth/nl05_hardp0_time_t20,single,finished,fwd_p4096_t0s1024_bandic0.5_caus16_rcaus_t3,not timed,,3,2500,0,,,,
+results/growth/nl05_hardp0_unif_t20,twin,finished,fwd_t0s1024_bandic0.25_t3,measured,clean,3,2500,0,1.0303801692300625,1.0597834820334149,0.7359607514120936,2.207882254236281
+results/runs/adam_siren_local,study,finished,fwd_sin_pm1_ifnone_soft_adam_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/adam_tanh_local,study,finished,fwd_pm1_ifnone_soft_adam_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/baseline_local,study,finished,fwd_ff0_pm0_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_t3,not timed,,3,4000,0,,,,
+results/runs/c1_nondim_local,study,finished,fwd_ff0_pm0_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_t3,not timed,,3,4000,0,,,,
+results/runs/c2_fourier_local,study,finished,fwd_pm1_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_t3,not timed,,3,4000,0,,,,
+results/runs/c3_icband_local,study,finished,fwd_pm1_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_t3,not timed,,3,4000,0,,,,
+results/runs/c4_gradnorm_local,study,finished,fwd_pm1_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/c5_rad_local,study,finished,fwd_pm1_ifnone_soft_f32_adam_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/c6_soap_local,study,finished,fwd_pm1_ifnone_soft_f32_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/enhanced_lbfgs_local,study,finished,fwd_pm1_ifnone_soft_p4096_t0s0_bandnone_gn100_lbfgs_t3,not timed,,3,4000,500,,,,
+results/runs/enhanced_local,study,finished,fwd_pm1_ifnone_soft_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/linear_baseline_local,study,finished,fwd_ff0_pm0_ifnone_soft_f32_adam_p4096_t0s0_lhs_bandnone_t3,not timed,,3,4000,0,,,,
+results/runs/linear_enhanced_local,study,finished,fwd_pm1_ifnone_soft_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/mm_twin_local,study,finished,fwd_pm1_ifnone_soft_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/runs/soap_siren_local,study,finished,fwd_sin_pm1_ifnone_soft_p4096_t0s0_bandnone_gn100_t3,not timed,,3,4000,0,,,,
+results/inverse/inv_contour_n0_s0_local_twin-lin05_hardp0_t3-6-9-12_hard,inverse_twin_arm,finished,inv_contour8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0551033538455765,1.0923297897628423,1.2136997664031584,3.6410992992094746
+results/inverse/inv_contour_n0_s0_local_twin-lin05_hardp0_t3-6-9-12_hard_reg0,inverse_twin_arm,finished,inv_contour8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0551033538455765,1.0923729492628615,1.2137477214031795,3.641243164209538
+results/inverse/inv_contour_n0_s0_local_twin-nl05_hardp0_unif_t20,inverse_twin_arm,finished,inv_contour8192_ifnone_soft_p4096_t0s0_bandnone_gn100_t2,measured,flagged,2,4000,0,1.1098795736853437,1.1658167371117973,1.2953519301242191,2.5907038602484382
+results/inverse/inv_contour_n0_s0_local_twin-nl05_hardp0_unif_t20_hard_ti-linear_reg0,inverse_twin_arm,finished,inv_contour8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0551033538455765,1.0923297897628423,1.2136997664031584,3.6410992992094746
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_mm_N560_hard_reg0,inverse_iles,finished,inv_field8192_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.4593338500006348,1.4854041634131547,1.6504490704590609,3.3008981409181217
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_mm_N560_t5-10-15_hard_reg0,inverse_iles,finished,inv_field6144_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.404995911111015,1.4358984204985321,1.5954426894428133,3.1908853788856266
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N1120_hard_ti-linear_reg0,inverse_iles,finished,inv_field8192_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.4593338500006348,1.4854041634131547,1.6504490704590609,3.3008981409181217
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N280_hard_ti-linear_reg0,inverse_iles,finished,inv_field8192_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.4593338500006348,1.4854041634131547,1.6504490704590609,3.3008981409181217
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N560_dt1_hard_ti-linear_reg0,inverse_iles,finished,inv_field32768_p4096_bandic0.5_t2,measured,clean,2,4000,0,2.186946674285883,2.2121193097099243,2.4579103441221384,4.915820688244277
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N560_hard_ti-linear_reg0,inverse_iles,finished,inv_field8192_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.4593338500006348,1.4854041634131547,1.6504490704590609,3.3008981409181217
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N560_n8192_hard_ti-linear_reg0,inverse_iles,finished,inv_field32768_p4096_bandic0.5_t2,measured,clean,2,4000,0,2.186946674285883,2.2121193097099243,2.4579103441221384,4.915820688244277
+results/inverse/inv_field_n0_s0_local_pyranda-RT_2D_N560_t5-10-15_hard_ti-linear_reg0,inverse_iles,finished,inv_field6144_p4096_bandic0.5_t2,measured,flagged,2,4000,0,1.404995911111015,1.4358984204985321,1.5954426894428133,3.1908853788856266
+results/inverse/inv_field_n0_s0_local_twin-lin05_hardp0_t3-6-9-12_hard,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-lin05_hardp0_t3-6-9-12_hard_reg0,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-mm_chain_t2.5-5-7.5-10_hard,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-mm_chain_t2.5-5-7.5-10_hard_reg0,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20,inverse_twin_arm,finished,inv_field8192_ifnone_soft_p4096_t0s0_bandnone_gn100_t2,measured,flagged,2,4000,0,1.1400388151506018,1.1766204853507993,1.3073560948342215,2.614712189668443
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20_hard,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20_hard_reg0,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887786409501867,1.2097540455002074,3.6292621365006217
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20_hard_ti-linear,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20_hard_ti-linear_reg0,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n0_s0_local_twin-nl05_hardp0_unif_t20_ti-linear_reg0,inverse_twin_arm,finished,inv_field8192_ifnone_soft_p4096_t0s0_bandnone_gn100_t3,measured,clean,3,4000,0,0.7769253710541403,0.8009748501207181,0.8899720556896867,2.66991616706906
+results/inverse/inv_field_n5_s0_local_twin-lin05_hardp0_t3-6-9-12_hard,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887300029501792,1.2097000032779768,3.6291000098339303
+results/inverse/inv_field_n5_s0_local_twin-lin05_hardp0_t3-6-9-12_hard_reg0,inverse_twin_arm,finished,inv_field8192_p4096_bandic0.5_t3,measured,clean,3,4000,0,1.0667659564086278,1.0887786409501867,1.2097540455002074,3.6292621365006217
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w128_d2,bo_trial,finished,fwd_w128d2_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,2191,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w128_d4,bo_trial,finished,fwd_w128d4_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,2121,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w128_d6,bo_trial,finished,fwd_w128d6_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,1361,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w192_d2,bo_trial,finished,fwd_w192d2_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,2165,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w192_d3,bo_trial,finished,fwd_w192d3_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,1725,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w256_d10,bo_trial,finished,fwd_w256d10_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,503,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w256_d2,bo_trial,finished,fwd_w256d2_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,1812,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w256_d5,bo_trial,finished,fwd_w256d5_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,753,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w32_d10,bo_trial,finished,fwd_w32d10_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,2304,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w32_d2,bo_trial,finished,fwd_w32d2_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,3758,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w96_d10,bo_trial,finished,fwd_w96d10_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,1141,0,,,,
+results/bayesopt/linear_enhanced_local_growth/runs/bo_linear_enhanced_local_growth_w96_d5,bo_trial,finished,fwd_w96d5_p1024_ic1024_bc512_t0s512_bandic0.5_t3,not timed,,3,2168,0,,,,

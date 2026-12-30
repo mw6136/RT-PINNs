@@ -1,0 +1,176 @@
+{
+  "name": "nl05_chain_iles_seeded_t15",
+  "windows": [
+    0.0,
+    15.0,
+    17.5,
+    20.0,
+    22.5,
+    25.0,
+    27.5,
+    30.0
+  ],
+  "epochs": 10500,
+  "lbfgs_iters": 0,
+  "wall_s": 53160.65110397339,
+  "n_params": 135301,
+  "final": {
+    "total": 5.729170195199689,
+    "pde": 5.729170195199689,
+    "ic": 0.0,
+    "bc": 5.874715346359978e-73
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 15.0,
+      "name": "nl05_chain_iles_seeded_t15_w00",
+      "description": "regression fit to results\\pyranda\\RT_2D_N560\\fields_t015.000.npz (seeded restart, not a PDE solution)",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 1315.7361447811127,
+      "n_params": 135301,
+      "final": {
+        "total": 0.00028734419075813653
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 15.0,
+      "t_max": 17.5,
+      "name": "nl05_chain_iles_seeded_t15_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8563.364899158478,
+      "n_params": 135301,
+      "final": {
+        "total": 6.830424359233822,
+        "pde": 6.830424359233822,
+        "ic": 0.0,
+        "bc": 4.653869245006179e-87
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 17.5,
+      "t_max": 20.0,
+      "name": "nl05_chain_iles_seeded_t15_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 9253.26930475235,
+      "n_params": 135301,
+      "final": {
+        "total": 2.9905422679364206,
+        "pde": 2.9905422679364206,
+        "ic": 0.0,
+        "bc": 2.1623441501726162e-83
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 3,
+      "t_min": 20.0,
+      "t_max": 22.5,
+      "name": "nl05_chain_iles_seeded_t15_w03",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 13353.451331853867,
+      "n_params": 135301,
+      "final": {
+        "total": 3.275637883744519,
+        "pde": 3.275637883744519,
+        "ic": 0.0,
+        "bc": 9.511479002428416e-81
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 4,
+      "t_min": 22.5,
+      "t_max": 25.0,
+      "name": "nl05_chain_iles_seeded_t15_w04",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8886.491957426071,
+      "n_params": 135301,
+      "final": {
+        "total": 3.736985774465066,
+        "pde": 3.736985774465066,
+        "ic": 0.0,
+        "bc": 6.751235288460671e-78
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 5,
+      "t_min": 25.0,
+      "t_max": 27.5,
+      "name": "nl05_chain_iles_seeded_t15_w05",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6211.748852491379,
+      "n_params": 135301,
+      "final": {
+        "total": 3.893593607276846,
+        "pde": 3.893593607276846,
+        "ic": 0.0,
+        "bc": 3.5545168857334136e-75
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 6,
+      "t_min": 27.5,
+      "t_max": 30.0,
+      "name": "nl05_chain_iles_seeded_t15_w06",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 5576.588613510132,
+      "n_params": 135301,
+      "final": {
+        "total": 5.729170195199689,
+        "pde": 5.729170195199689,
+        "ic": 0.0,
+        "bc": 5.874715346359978e-73
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

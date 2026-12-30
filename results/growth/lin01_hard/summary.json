@@ -1,0 +1,19 @@
+{
+  "name": "lin01_hard",
+  "description": "hard IC map, a0 = 0.01, t <= 20 (floor check)",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 4584.024631500244,
+  "n_params": 135301,
+  "final": {
+    "total": 2.9845780989367246e-06,
+    "pde": 2.978889548609399e-06,
+    "ic": 5.688550327325688e-09,
+    "bc": 6.540829039944096e-112
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ]
+}

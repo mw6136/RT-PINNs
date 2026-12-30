@@ -1,0 +1,8 @@
+# Python requirements of the neural solver and the figures (tested with Python 3.12)
+# With an NVIDIA GPU, install the CUDA build of torch first: https://pytorch.org/get-started/locally/
+torch>=2.5
+numpy>=2.0
+scipy>=1.10
+matplotlib>=3.7
+imageio-ffmpeg>=0.8.1  # videos
+psutil>=7.0  # benchmarks

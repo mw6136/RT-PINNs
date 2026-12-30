@@ -1,0 +1,3 @@
+# scripts that run on Linux keep their line endings
+*.sh text eol=lf
+pyranda-main/pyranda/parcop/makefile text eol=lf

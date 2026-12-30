@@ -1,0 +1,19 @@
+{
+  "name": "lin05_hardp0_w128d4",
+  "description": "BO winner 128 x 4: hard IC map with exact p(0), a0 = 0.05, t <= 12",
+  "epochs": 2500,
+  "lbfgs_iters": 0,
+  "wall_s": 2198.648358821869,
+  "n_params": 69253,
+  "final": {
+    "total": 0.00024157396747708748,
+    "pde": 0.00024157396747708748,
+    "ic": 6.367992384973268e-32,
+    "bc": 3.2462995553568277e-111
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ]
+}

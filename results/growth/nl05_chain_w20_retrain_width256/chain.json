@@ -1,0 +1,15 @@
+{
+  "windows": [
+    0.0,
+    20.0,
+    40.0
+  ],
+  "epochs_per_window": [
+    1500,
+    1500
+  ],
+  "later": {
+    "model.scalar_phi_power": 1.0
+  },
+  "name": "nl05_chain_w20_retrain_width256"
+}

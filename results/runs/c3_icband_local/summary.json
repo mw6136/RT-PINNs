@@ -1,0 +1,19 @@
+{
+  "name": "c3_icband_local",
+  "description": "+ interface-banded IC points, cross-entropy on Y_h",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 2754.023904800415,
+  "n_params": 133253,
+  "final": {
+    "total": 0.6999013423919678,
+    "pde": 0.056990332901477814,
+    "ic": 0.010784175246953964,
+    "bc": 0.0022156296763569117
+  },
+  "weights": [
+    10.0,
+    10.0,
+    10.0
+  ]
+}

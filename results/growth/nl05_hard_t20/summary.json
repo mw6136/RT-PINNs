@@ -1,0 +1,19 @@
+{
+  "name": "nl05_hard_t20",
+  "description": "hard IC map, single mode a0 = 0.5, t <= 20 (early nonlinear test)",
+  "epochs": 2500,
+  "lbfgs_iters": 0,
+  "wall_s": 3214.237826347351,
+  "n_params": 135301,
+  "final": {
+    "total": 0.009099166964422954,
+    "pde": 0.00864945439169602,
+    "ic": 0.0004497125727269336,
+    "bc": 3.3748920250207266e-91
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ]
+}

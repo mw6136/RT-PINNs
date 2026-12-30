@@ -1,0 +1,19 @@
+{
+  "name": "c1_nondim_local",
+  "description": "+ input/output/residual scaling, Xavier init",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 2634.956264734268,
+  "n_params": 116741,
+  "final": {
+    "total": 1.2613271474838257,
+    "pde": 0.011881358921527863,
+    "ic": 0.11345209181308746,
+    "bc": 0.000799258123151958
+  },
+  "weights": [
+    10.0,
+    10.0,
+    10.0
+  ]
+}

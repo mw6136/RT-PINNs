@@ -1,0 +1,19 @@
+{
+  "name": "baseline_local",
+  "description": "original network and training",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 3351.249635696411,
+  "n_params": 116741,
+  "final": {
+    "total": 1.1108605861663818,
+    "pde": 0.0020539569668471813,
+    "ic": 0.10599669069051743,
+    "bc": 0.0030354182235896587
+  },
+  "weights": [
+    10.0,
+    10.0,
+    10.0
+  ]
+}

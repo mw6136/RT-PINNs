@@ -1,0 +1,19 @@
+{
+  "name": "c6_soap_local",
+  "description": "+ SOAP with lr 1e-3 (10x), warm-up and clipping; the grid isolates the optimizer",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 5776.98019361496,
+  "n_params": 133253,
+  "final": {
+    "total": 0.009525395929813385,
+    "pde": 0.00884543638676405,
+    "ic": 7.112622824934078e-06,
+    "bc": 6.858752676919266e-09
+  },
+  "weights": [
+    1.0268669351816204,
+    60.00923875318777,
+    2258.019257270289
+  ]
+}

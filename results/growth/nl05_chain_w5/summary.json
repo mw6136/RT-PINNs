@@ -1,0 +1,156 @@
+{
+  "name": "nl05_chain_w5",
+  "windows": [
+    0.0,
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0
+  ],
+  "epochs": 9000,
+  "lbfgs_iters": 0,
+  "wall_s": 52305.75826215744,
+  "n_params": 135301,
+  "final": {
+    "total": 0.24470427774555253,
+    "pde": 0.24470427774555253,
+    "ic": 0.0,
+    "bc": 2.184054157386637e-70
+  },
+  "per_window": [
+    {
+      "window": 0,
+      "t_min": 0.0,
+      "t_max": 5.0,
+      "name": "nl05_chain_w5_w00",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8004.53489112854,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0009989012081925814,
+        "pde": 0.0009989012081925814,
+        "ic": 6.066538258546775e-32,
+        "bc": 3.4754084802898036e-100
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 1,
+      "t_min": 5.0,
+      "t_max": 10.0,
+      "name": "nl05_chain_w5_w01",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 9097.417274236679,
+      "n_params": 135301,
+      "final": {
+        "total": 0.0029698785921153745,
+        "pde": 0.0029698785921153745,
+        "ic": 0.0,
+        "bc": 1.785877546056963e-99
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 2,
+      "t_min": 10.0,
+      "t_max": 15.0,
+      "name": "nl05_chain_w5_w02",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 13612.948612213135,
+      "n_params": 135301,
+      "final": {
+        "total": 0.012335559629496444,
+        "pde": 0.012335559629496444,
+        "ic": 0.0,
+        "bc": 5.923867244932541e-98
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 3,
+      "t_min": 15.0,
+      "t_max": 20.0,
+      "name": "nl05_chain_w5_w03",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 8051.167839765549,
+      "n_params": 135301,
+      "final": {
+        "total": 0.05461013761455744,
+        "pde": 0.05461013761455744,
+        "ic": 0.0,
+        "bc": 5.571322852253402e-92
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 4,
+      "t_min": 20.0,
+      "t_max": 25.0,
+      "name": "nl05_chain_w5_w04",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 7371.487242698669,
+      "n_params": 135301,
+      "final": {
+        "total": 0.14332774205542825,
+        "pde": 0.14332774205542825,
+        "ic": 0.0,
+        "bc": 1.7535268412157235e-81
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "window": 5,
+      "t_min": 25.0,
+      "t_max": 30.0,
+      "name": "nl05_chain_w5_w05",
+      "description": "+ FP64: all enhancements",
+      "epochs": 1500,
+      "lbfgs_iters": 0,
+      "wall_s": 6168.202402114868,
+      "n_params": 135301,
+      "final": {
+        "total": 0.24470427774555253,
+        "pde": 0.24470427774555253,
+        "ic": 0.0,
+        "bc": 2.184054157386637e-70
+      },
+      "weights": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}

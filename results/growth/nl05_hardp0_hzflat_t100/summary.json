@@ -1,0 +1,22 @@
+{
+  "name": "nl05_hardp0_hzflat_t100",
+  "description": "hard IC map with exact p(0), single mode a0 = 0.5, t <= 100, horizons with causal weights and a flat learning rate",
+  "epochs": 4000,
+  "lbfgs_iters": 0,
+  "wall_s": 8359.789583921432,
+  "n_params": 135045,
+  "final": {
+    "total": 0.013926127453927456,
+    "pde": 0.013926127453927456,
+    "ic": 6.066538258546775e-32,
+    "bc": 5.813968647891645e-90
+  },
+  "weights": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "causal_eps_rel": 0.08,
+  "frozen_loss": 0.060380162579438054,
+  "causal_eps": 1.3249384662512207
+}

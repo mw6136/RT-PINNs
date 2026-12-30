@@ -1,0 +1,775 @@
+%%
+%% Supplementary material for the Physica D manuscript, submission/Physica_D_PINNs_Manuscript.tex.
+%%
+%% Two versions. This file compiles to the full one. submission/Physica_D_PINNs_Supplement_short.tex compiles to the
+%% short one, which goes with the paper: it sets \shortsupplement and reads this file. Text between \ifshort and \else is
+%% for the short version only, text between \else and \fi for the full version only. The main text cites the numbers of
+%% the short version, which differ from those of the full one. Figure and table numbers in the comments of this file are
+%% those of the full version.
+%%
+%% The references to the main text (sections, figures, tables, equations) are typed numbers: update them when the
+%% numbering of the main text changes.
+%%
+%% Figure files, in figures/ (the sources are paths from the project root):
+%%   figS_<stem>.pdf             copies of results/figures/supp/<stem>.pdf (scripts/make_figures.py)
+%%   figS_schematic_extended.pdf PowerPoint export of Group 1611, slide 4 of paper/figures/PINNs_Figures.pptx
+%%   figS_vortex_rollup_diag_maps.pdf   vortex roll-up diagnosis, panels (a, b) and (c-h), shown on two pages at full
+%%   figS_vortex_rollup_diag_lines.pdf  size: copies of results/figures/supp/vortex_rollup_diag_{maps,lines}.pdf,
+%%                                      written by scripts/vortex_rollup/diagnosis_figure.py (7.0 in wide)
+%%   figS_vortex_rollup_experiments_lines.pdf   experiments on the vortex roll-up stage, panels (a-d) and (e), shown on
+%%   figS_vortex_rollup_experiments_maps.pdf    two pages at full size: copies of
+%%                                              results/figures/supp/vortex_rollup_experiments_{lines,maps}.pdf, written
+%%                                              by scripts/vortex_rollup/experiments_figure.py (7.0 in wide)
+%% The captions are written in this file. Table S3 is results/figures/supp/inverse_table.tex
+%% (rtpinn/figs/inverse_figs.py) with the units in parentheses.
+%%
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=0.75in]{geometry}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[figuresright]{rotating} % Figs. S1 and S17 on landscape pages
+\usepackage[section]{placeins} % \FloatBarrier at each \section: floats stay in their section
+\usepackage{bm}
+\usepackage{caption}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hyphenpenalty=10000 \exhyphenpenalty=10000 \relpenalty=10000 \binoppenalty=10000 }p{#1}}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[numbers,sort&compress]{natbib} % citation lists in order, with ranges, as in the main text
+\usepackage{hyperref}
+
+\graphicspath{{figures/}{../figures/}} % second path: the short version, which compiles in submission/
+
+% notation of the main text (defined before the main text's labels are read: their captions use it)
+\newcommand{\At}{\mathrm{A_t}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Npts}{N_\mathrm{pts}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Yb}{\overline{Y}_{\!h}}
+\newcommand{\rowgap}{\noalign{\vspace{6pt}}} % gap between the rows of a table with paragraph columns (Table S5)
+\newcommand{\smallrowgap}{\noalign{\vspace{4pt}}} % the same, smaller (Tables S6 and S7)
+
+\newif\ifshort
+\ifdefined\shortsupplement\shorttrue\fi
+
+% S numbering
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\captionsetup{font=small, labelfont=bf, labelsep=period}
+\captionsetup[figure]{name=Fig.}
+
+% floats: large figures fill their pages
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, pdfauthor={Michael D. Walker}}
+
+\title{Supplementary material for: Turbulent Transition, Mesoscale Behavior, and Layer Growth in Compressible Rayleigh--Taylor Mixing with Mesh-Free Neural Solvers}
+\author{Michael D. Walker, S. Trevor Fush, and Michael E. Mueller\\[4pt]
+\small Department of Mechanical and Aerospace Engineering, Princeton University, Princeton, New Jersey 08544, USA}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent This supplement collects the figures, tables, tests, and videos that complement the main text. Section, figure, table, and equation numbers without the prefix S refer to the main text. Times are given as $t / \tau_0$, with $\tau_0 \equiv (\lambda_0 / (\At g))^{1/2} \approx 17.7$ and $\lambda_0 = L_y / 4$, and velocities are scaled by $U_0 \equiv (\At g \lambda_0)^{1/2}$. The neural solvers are those of Section~3.2. The baseline is a standard physics-informed neural network (PINN). The soft-IC solver has the enhanced network and training, and, as in the baseline, the initial condition enters the loss as a penalty term. The hard-IC solver imposes the initial condition and $u = 0$ at the walls through an output ansatz, which leaves $v$ and $Y_h$ free there, and is used as a single network or, as the marching solver, with time marching in windows of $0.28\,\tau_0$. Abbreviations and symbols not defined here are those of the main text. The figure legends label the neural solvers `PINN'. The residual ratio $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$ compares the PDE loss of a solution with that of the initial state frozen in time on the same points (Section~3.4). A time bin passes the residual check when the ratio is below 0.5. The single-mode marching solver was trained up to $t / \tau_0 = 1.69$ and passes in every bin of $0.14\,\tau_0$, half a window, up to $t / \tau_0 = 0.99$, the end of the validated window. Gray shading in the figures marks the later times, where the ratio exceeds 0.5. There, the curves of this solver are faded, and the maps are framed in light gray. The multi-mode marching solver passes up to $t / \tau_0 = 0.85$, where the figures of this solver end. The iLES are those of Section~3.3 (Table~\ref{tblS:iles}).
+
+\tableofcontents
+
+%% ===================================================================
+\section{Neural solver}
+\label{secS:solver}
+
+\subsection{Extended schematic}
+
+Figure~\ref{figS:schematic} extends the schematic of Fig.~2 with the enhancements of the soft-IC solver (Section~3.2). Section~\ref{secS:remedies} shows their effect on the single-mode problem.
+
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=\textheight]{figS_schematic_extended.pdf}
+    \caption{Extended schematic of the neural solver, with the enhancements of the soft-IC solver. The hard-IC output ansatz and time marching are not drawn. Here \texttt{lr} is the learning rate, $n$ the iteration (epoch) count, $N$ the number of points of a loss term, $k$ the base frequency of the Fourier features, and $J$ the growth score of \ifshort Section~\ref{secS:size}\else Fig.~\ref{figS:bayesopt}\fi. The schematic is drawn for three spatial dimensions with $x_1$ aligned with gravity. The problem solved here is its two-dimensional case, with $(x_1, x_2) = (x, y)$, $(u_1, u_2) = (u, v)$, and $(L_1, L_2) = (L_x, L_y)$.}
+    \label{figS:schematic}
+\end{sidewaysfigure}
+
+\subsection{Collocation points}
+
+Figures~\ref{figS:collocation} and~\ref{figS:collocation_3d} show where the baseline, soft-IC, and hard-IC solvers evaluate their loss terms for the single mode in the first draw of their samplers, before the residual-based selection starts.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_collocation.pdf}
+    \caption{Collocation points of the baseline (a, d), soft-IC (b, e), and hard-IC (c, f) neural solvers in their first draw (epoch 0), projected onto the $(x, y)$ plane (a--c) and the $(x, t)$ plane (d--f). IC points lie on $t = 0$, wall points on $x = 0$ and $L_x$, and periodic points on $y = 0$ and $L_y$. Only the sets in each solver's loss are drawn. The soft-IC solver places half of the IC points within $3\,\Delta$ of the initial interface $x = \eta_0(y)$. The hard-IC solver favors early times, draws a quarter of the PDE points within $4\,\Delta$ of $\eta_0$, and adds fixed PDE points on $t = 0$ (gray segment at the bottom of (f)). Table~2 gives the numbers of points.}
+    \label{figS:collocation}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_collocation_3d.pdf}
+    \caption{The collocation points of Fig.~\ref{figS:collocation} in $(t, x, y)$, with the height $x$ vertical. (a) Baseline. (b) Hard-IC solver, PDE points only, denser within $4\,\Delta$ of the initial interface $x = \eta_0(y)$ (mid-height) and with fixed points on $t = 0$ within $3\,\Delta$ of it (wavy line on the $t = 0$ face).}
+    \label{figS:collocation_3d}
+\end{figure}
+
+\subsection{Width and depth}
+\label{secS:size}
+
+The size of the network was assessed by a Bayesian optimization of the width and depth of the hard-IC solver for the linear case $a_0 = 0.05$\ifshort\else\ (Fig.~\ref{figS:bayesopt})\fi. Each of the 12 trials had a budget of 20~min and 1024 interior points and was scored by the departure of the amplitude ratio $a_4 / a_4(0)$ from $\cosh(\gamma\, t)$, with a penalty on the mass drift\ifshort\ (growth score $J$)\fi. Therefore, the search compares the sizes at equal cost, which gives a large network fewer epochs. Within that budget, it favored a shallower network of 4 layers with 128 neurons per layer ($128 \times 4$). After full training, however, the default $128 \times 8$ network departs from the linear growth by 1.6\% (rms), against 2.8\% for the $128 \times 4$ network and 3.3\% for the runner-up, $96 \times 5$, so the deeper network was kept. The search covers the linear case alone. For the nonlinear stage, one later window was also trained with a width of 256, but the wider network did not curl the caps (Section~5.2).
+
+\ifshort\else % Fig. S4
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_bayesopt.pdf}
+    \caption{Bayesian optimization (BO) of the width $n_\mathrm{w}$ and depth $n_\mathrm{d}$ of the hard-IC neural solver, linear single-mode case ($n_m = 4$, $a_0 = 0.05$). Growth score $J$: rms over $t / \tau_0 = 0.17$, 0.34, and 0.51 of $\ln((a_4(t) / a_4(0)) / \cosh(\gamma\, t))$, plus 5 times the largest relative mass drift. (a) The 12 trials, colored by $J$, and the default $128 \times 8$ (not a trial). (b) Score $J$ by trial and the running minimum. (c) Score $J$ after the 20-min budget of a trial (open) and after full training to $t / \tau_0 = 0.68$ (filled).}
+    \label{figS:bayesopt}
+\end{figure}
+\fi
+
+\subsection{Optimizer and activation}
+\label{secS:optgrid}
+
+\ifshort The effects of the optimizer and the activation were isolated with four soft-IC solvers that differ only in the optimizer, Adam or SOAP, and in the activation, $\tanh$ or sine (SIREN). \else Figure~\ref{figS:optimizers} isolates the effects of the optimizer and the activation with four soft-IC solvers that differ only in the optimizer, Adam or SOAP, and in the activation, $\tanh$ or sine (SIREN). \fi With SOAP, the residual on $0 \le t / \tau_0 \le 1.13$ is 0.60 times that of the frozen state with either activation, against 0.82 ($\tanh$) and 1.22 (SIREN) with Adam. The activation function thus matters little under SOAP, consistent with the reduced sensitivity to the activation under quasi-second-order optimization reported by Khodakarami et al.\ \cite{Khodakarami2026_2}, but SIREN does not help under Adam. The gain of SOAP is also modest. All four solutions end at a training PDE loss of 0.009--0.013, and none grows the mode.
+
+\subsection{Settings of the linear case}
+\label{secS:linear}
+
+The solutions of the linear case (Section~4.3) have the architecture of Table~2, but some of their settings differ. At $a_0 = 0.01$, the baseline and the soft-IC solver keep the settings of Table~2 on $0 \le t / \tau_0 \le 1.13$. At $a_0 = 0.05$, the hard-IC solver, which is also the default network of \ifshort Section~\ref{secS:size}\else Fig.~\ref{figS:bayesopt}\fi{} and the linear twin of Section~\ref{secS:twins}, is trained for 2500 epochs on $0 \le t / \tau_0 \le 0.68$. The output map has the factors $\Pi = 0.0157$ for the pressure and 0.02 for the temperature, and the 3072 interior points come from a pool with half of the candidates within $4\,\Delta$ of $\eta_0$, at times $t = 0.68\,\tau_0\, q^2$ with $q$ uniform on $[0, 1]$. The soft-IC solver at this amplitude has no-penetration walls and shares the embedding, the points, the epochs, and the learning-rate schedule of the hard-IC solver such that the two differ only in how they impose the initial and wall conditions. At $a_0 = 0.01$, the hard-IC solver is trained for 4000 epochs on $0 \le t / \tau_0 \le 1.13$ and learns the initial pressure through $\mathcal{L}_\mathrm{IC}$ instead of holding it.
+
+\FloatBarrier % Figs. S1-S4 first: Fig. S5 then opens the page of Section S2
+
+\ifshort\else % Fig. S5
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_optimizers.pdf}
+    \caption{Optimizer and activation grid of the soft-IC neural solver, single mode ($n_m = 4$, $a_0 = 0.5$): Adam or SOAP with $\tanh$ or sine (SIREN) activations and all other settings equal, trained for 4000 epochs on $t / \tau_0 \le 5.64$. SOAP with $\tanh$ is the soft-IC solver of the other figures. (a) Unweighted PDE loss $\mathcal{L}_\mathrm{PDE}$ against epoch. (b) The same loss against wall time. (c) Mode amplitude $a_4 / a_0$.}
+    \label{figS:optimizers}
+\end{figure}
+\fi
+
+%% ===================================================================
+\section{The iLES}
+\label{secS:iles}
+
+\begin{table}[tbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{The iLES (\texttt{pyranda}, Section~3.3). $\Delta$: initial interface thickness. Steps: time steps to the end of the simulation. $t_\mathrm{end}$: the time at which the simulation ended. $t_\mathrm{\Theta}$: turbulent transition, the first local maximum of $\dd \bar{\Theta}/\dd t$ that reaches 75\% of the largest value. $t_\mathrm{peak}$: the time of that largest value. $\bar{\Theta}$: global mixing fraction at $t / \tau_0 = 1.69$. $h / \lambda_0$: mixing width, Eq.~(9), at $t / \tau_0 = 2.26$.}
+\label{tblS:iles}
+\begin{tabular}{llllrrrrrrr}
+\hline
+Interface & $\Npts$ & Grid & $\Delta$ & Ranks & Steps & $t_\mathrm{end} / \tau_0$ & $t_\mathrm{\Theta} / \tau_0$ & $t_\mathrm{peak} / \tau_0$ & $\bar{\Theta}$ & $h / \lambda_0$ \\
+\hline
+Single mode & 140 & $196 \times 140$ & $2 L_x / 212$ & 1 & 4713 & 4.90 & 1.55 & 1.55 & 0.41 & 2.06 \\
+ & 280 & $392 \times 280$ & $2 L_x / 256$ & 1 & 5815 & 4.04 & 1.50 & 1.50 & 0.28 & 2.08 \\
+ & 560 & $784 \times 560$ & $2 L_x / 256$ & 2 & 11253 & 4.15 & 1.52 & 2.37 & 0.19 & 2.06 \\
+ & 1120 & $1568 \times 1120$ & $2 L_x / 256$ & 4 & 37331 & 4.43 & 1.72 & 2.34 & 0.14 & 2.04 \\
+\hline
+Multi-mode & 140 & $196 \times 140$ & $2 L_x / 212$ & 1 & 3379 & 4.16 & 1.75 & 2.14 & 0.31 & 1.48 \\
+ & 280 & $392 \times 280$ & $2 L_x / 256$ & 1 & 6143 & 4.21 & 2.14 & 2.14 & 0.21 & 1.46 \\
+ & 560 & $784 \times 560$ & $2 L_x / 256$ & 2 & 12278 & 4.34 & 2.14 & 2.62 & 0.14 & 1.45 \\
+ & 1120 & $1568 \times 1120$ & $2 L_x / 256$ & 4 & 23049 & 4.49 & 2.40 & 3.16 & 0.11 & 1.43 \\
+\hline
+\multicolumn{11}{p{0.82\textwidth}}{\footnotesize Single mode, $\Npts = 1120$: stopped at $t / \tau_0 = 2.07$ (step 9697) at acoustic CFL 1 and continued from the checkpoint at $t / \tau_0 = 2.03$ (step 9502) at acoustic CFL 0.5 to the end at $t / \tau_0 = 4.43$ (step 37331; 27829 steps at CFL 0.5). $\bar{\Theta}$ and $t_\mathrm{\Theta}$ come from the part at CFL 1; $t_\mathrm{peak}$, which sets the 75\% threshold of $t_\mathrm{\Theta}$, and $h / \lambda_0$ come from the part at CFL 0.5.} \\
+\end{tabular}
+\end{table}
+
+Table~\ref{tblS:iles} lists the iLES of Section~3.3. Each interface was computed on four grids of $1.4 \Npts \times \Npts$ points. The simulations on $\Npts = 140$ start from the thicker interface $\Delta = 2 L_x / 212$ because the standard interface, $\Delta = 2 L_x / 256$, spans only 1.5 grid spacings there. These simulations are under-resolved and are kept mainly to compare the cost. All other simulations start from the standard interface. Every simulation was advanced toward $t / \tau_0 = 5.64$ and ended earlier, when the time step became undefined. In every case, this happened as the spike tips approached the bottom wall, where $Y_h$ is held at 0. The single-mode simulation on $\Npts = 1120$, at an acoustic Courant (CFL) number of 1, had also stopped once before, at $t / \tau_0 = 2.07$, away from the walls, when a negative squared sound speed made the time step undefined. It was continued from the checkpoint at $t / \tau_0 = 2.03$ with the CFL number halved to 0.5. The restart reproduces the checkpointed state bitwise, and the outputs for later times come from this continuation. The turbulent transition $t_\mathrm{\Theta}$ (Section~2.4) is found from a Savitzky--Golay derivative of $\bar{\Theta}$ over $0.28\,\tau_0$. The value quoted for an interface is the earliest over the grids, $t_\mathrm{\Theta} / \tau_0 = 1.50$ for the single mode and 1.75 for the multi-mode interface. The global mixing fraction $\bar{\Theta}$ decreases with resolution up to $t / \tau_0 \approx 3.4$ for the single mode (Section~\ref{secS:growth_full}) and 4.1 for the multi-mode interface. The transition comes latest on $\Npts = 1120$ for both interfaces, whereas, at $t / \tau_0 = 2.26$, the widths on the four grids agree within 2\% for the single mode and 3\% for the multi-mode interface.
+
+%% ===================================================================
+\section{Single-mode flow}
+\label{secS:single}
+
+\subsection{iLES fields after the transition}
+
+Figure~\ref{figS:fields_Y_late} continues the iLES maps of Fig.~6, which end at $t / \tau_0 = 1.69$, on the finest grid, $\Npts = 1120$, from $t / \tau_0 = 2.82$ up to the last field output before the simulation ends.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_fields_Y_late.pdf}
+    \caption{Heavy-fluid mass fraction $Y_h$ from iLES on the finest grid ($\Npts = 1120$) at $t / \tau_0 = 2.82$, 3.39, 3.95, and 4.23 (left to right), after the maps of Fig.~6. From $t / \tau_0 = 2.03$ on, the simulation was continued at acoustic CFL 0.5 (Table~\ref{tblS:iles}). It ends at $t / \tau_0 = 4.43$, as the spike tips approach the bottom wall.}
+    \label{figS:fields_Y_late}
+\end{figure}
+
+\subsection{Growth under grid refinement and at late times}
+\label{secS:growth_full}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_growth_full.pdf}
+    \caption{Growth of the single-mode layer as in Fig.~9, with the same panels, turbulent transition $t_\mathrm{\Theta}$, and self-similar reference, continued to $t / \tau_0 = 5.64$. The baseline is omitted from (c), (e), and (f). Gray shading: $0.99 < t / \tau_0 \le 1.69$, from the end of the validated window of the marching solver to the end of the solution, where the curves are faded. The iLES curves end between $t / \tau_0 = 4.04$ and 4.90, as the spike tips approach the bottom wall. The simulation on $\Npts = 140$ starts from a thicker interface, and that on $\Npts = 1120$ was advanced at an acoustic Courant number of 0.5 after $t / \tau_0 = 2.03$ (not marked).}
+    \label{figS:growth_full}
+\end{figure}
+
+Figure~\ref{figS:growth_full} continues Fig.~9 to the end of the iLES. Up to $t / \tau_0 = 2.03$, the growth depends little on the grid. The widths on the four grids differ by less than 1\% at $t / \tau_0 = 1.13$, by at most 5\% near 1.69, and by less than 2\% at 2.26. The growth velocity peaks at $\dd h/\dd t = 0.99\,U_0$ near $t / \tau_0 = 0.79$ on every grid, and the growth parameter overshoots with the same amplitude and timing on the finer grids ($\alpha \approx 0.25$ at $t / \tau_0 = 0.65$) and slightly later on $\Npts = 140$. The bubbles then slow down. Their Froude number falls to 0.34--0.35 at $t / \tau_0 = 1.13$, close to the potential-flow value, and the width stalls near $t / \tau_0 = 1.47$, with $\dd h/\dd t \le 0$ on every grid except $\Npts = 280$, where it drops to $0.006\,U_0$. On $\Npts = 140$, 280, and 560, the stall coincides with the transition, $t_\mathrm{\Theta} / \tau_0 = 1.55$, 1.50, and 1.52, where $\dd \bar{\Theta}/\dd t$ has its first strong maximum. After the transition, the bubbles re-accelerate. Their Froude number passes through a minimum near $t / \tau_0 = 1.69$ and rises to 0.45--0.60 at 2.26, and $\alpha$ reaches a second maximum of 0.30--0.32 near $t / \tau_0 = 1.86$ on the finer grids. The widths are 0.96--1.00 times the self-similar reference at $t / \tau_0 = 1.69$ and 1.13--1.15 times at 2.26.
+
+Refinement affects the mixing more than the growth. No physical diffusivity is specified, so molecular mixing in the iLES is set by the regularization at the grid scale, and $\bar{\Theta}$ falls with resolution, from 0.46 on $\Npts = 140$ to 0.22 on $\Npts = 1120$ at $t / \tau_0 = 2.03$. The transition time, defined from $\dd \bar{\Theta}/\dd t$, inherits part of this grid dependence, whereas the stall of the width does not. On $\Npts = 1120$, where $\bar{\Theta}$ is lower, the same criterion gives $t_\mathrm{\Theta} / \tau_0 = 1.72$, after the stall. The reference is therefore anchored at the earliest transition over the grids.
+
+\ifshort
+At late times, the four spikes approach the bottom wall, and the growth is not self-similar mixing. From $t / \tau_0 = 3.39$ on, the mean $\alpha$ exceeds the reference value $\bar{\alpha} = 0.05$ on all grids but the coarsest. The simulations on $\Npts = 280$ and 560 agree to within 5.4\% in width, whereas the simulation on $\Npts = 1120$, continued at acoustic CFL 0.5 after $t / \tau_0 = 2.03$, grows more slowly. Over $3.39 \le t / \tau_0 \le 4.03$, the mean $\alpha$ is 0.087 on that grid, against 0.187 and 0.181 on $\Npts = 280$ and 560. A control simulation on $\Npts = 280$, continued at CFL 0.5 from the same time, keeps a mean $\alpha$ of 0.191. The slower late growth on $\Npts = 1120$ is thus an effect of the grid, not of the time step, as far as $\Npts = 280$ can test it.
+\else
+The slowdown and the re-acceleration are known from earlier work. In the two-dimensional single-mode simulations of He et al.\ \cite{He1999} at $\At = 0.5$, the spike slows down and re-accelerates, which they attributed to the interaction of the secondary vortices that form at the tails of the mushroom cap, whereas the bubble settles into a nearly constant velocity, close to the potential-flow value. Hamzehloo et al.\ \cite{Hamzehloo2021} found, for $0.2 \le \At \le 0.75$, that the spike and bubble velocities level off and then rise again once the vortices at the spike tip have formed. From three-dimensional simulations over a range of Atwood numbers, Ramaprabhu et al.\ \cite{Ramaprabhu2012} attributed the re-acceleration of single-mode bubbles beyond the potential-flow velocity to secondary Kelvin--Helmholtz structures. The re-acceleration is suppressed at large Atwood numbers and, at late times, gives way to mixing, which lowers the Froude number.
+
+At the end of the simulations, the width is 1.38, 1.37, and 1.32 times the self-similar reference on $\Npts = 280$, 560, and 1120 and 1.06 times on $\Npts = 140$, and $\bar{\Theta}$ has risen to 0.55--0.63 on the three finer grids and to 0.84 on $\Npts = 140$. From $t / \tau_0 = 3.39$ to the end of each simulation, the mean $\alpha$ is 3.7, 3.2, and 1.8 times the reference value $\bar{\alpha} = 0.05$ on $\Npts = 280$, 560, and 1120 and 0.76 times on $\Npts = 140$. With four bubbles approaching the walls, the late growth of this single-mode layer is not self-similar mixing, and it differs between the simulations that share the initial interface. Those on $\Npts = 280$ and 560 agree with each other. Their widths differ by at most 5.4\% (at $t / \tau_0 = 3.61$), and, over the common interval $3.39 \le t / \tau_0 \le 4.03$, their mean $\alpha$ is 0.187 and 0.181.
+
+The simulation on $\Npts = 1120$ starts from the same interface but was advanced at acoustic CFL 0.5 after $t / \tau_0 = 2.03$, and the late layer grows more slowly. Over the same interval, the mean $\alpha$ is 0.087, and, from $t / \tau_0 = 3.39$ on, $\alpha$ varies between 0.04 and 0.15. Relative to $\Npts = 560$, the width stays within 1.4\% up to $t / \tau_0 = 3.07$, moves ahead by up to 5.1\%, and then falls behind by up to 6.5\%. The bubble amplitude is ahead from $t / \tau_0 \approx 2.4$ on, by up to 7.9\%, whereas the spike amplitude falls behind after $t / \tau_0 = 3.27$, by up to 9.5\%. From $t / \tau_0 = 3.39$ on, $\bar{\Theta}$ is higher than on $\Npts = 560$ and, from $t / \tau_0 = 3.72$ on, also higher than on $\Npts = 280$.
+
+A control simulation separates the effect of the grid from that of the time step. The simulation on $\Npts = 280$ was repeated from $t = 0$ to $t / \tau_0 = 2.03$ at CFL 1, with results bitwise identical to those of the first simulation, and was then continued at CFL 0.5 from the checkpoint at that time, as was done for $\Npts = 1120$. Over $3.39 \le t / \tau_0 \le 4.03$, the mean $\alpha$ is 0.191 (0.187 at CFL 1). Up to the end of this interval, the width stays within 0.9\% of that at CFL 1, the tip amplitudes within 0.7\%, and $\bar{\Theta}$ within 1\%, and the simulation ends at $t / \tau_0 = 4.12$ instead of 4.04. The slower late growth on $\Npts = 1120$ is thus an effect of the grid, not of the time step, as far as $\Npts = 280$ can test it.
+
+The marching solution ends at $t / \tau_0 = 1.69$, where it reaches $h / \lambda_0 = 1.88$, 1.26--1.32 times the iLES widths there (1.43--1.49), and a spike amplitude $a_s / \lambda_0 = 1.35$ (iLES 0.95--0.99). Its $\bar{\Theta}$ stays at or below 0.07 from $t / \tau_0 = 0.99$ on. From $t / \tau_0 = 1.13$ to 5.64, the width of the baseline grows slowly from $h / \lambda_0 = 1.33$ to 1.66, with $\bar{\Theta} = 0.94$--0.98, as expected of a diffused layer, whereas the soft-IC layer shrinks to $h / \lambda_0 = 0.18$, and $\bar{\Theta}$ rises to 0.81.
+\fi
+
+\subsection{Difference from the iLES}
+
+Figure~\ref{figS:difference_Y} compares the mass fractions of the neural solvers and of the iLES point by point at $t / \tau_0 = 0.56$, 0.85, and 1.13. The first two instants lie inside the validated window of the marching solver, $t / \tau_0 \le 0.99$, and the third lies just beyond it.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_difference_Y.pdf}
+    \caption{Difference $Y_h - Y_{h,\mathrm{iLES}}$ of the heavy-fluid mass fraction between the neural solvers (rows) and iLES ($\Npts = 280$), both on the $392 \times 280$ grid, at $t / \tau_0 = 0.56$, 0.85, and 1.13. Red: more heavy fluid than in iLES. Blue: less. The light-gray frame marks the marching solver at $t / \tau_0 = 1.13$, beyond the validated window ($t / \tau_0 \le 0.99$).}
+    \label{figS:difference_Y}
+\end{figure}
+
+\subsection{Mixing measures and second moments}
+\label{secS:mixing}
+
+Figures~\ref{figS:mixing} and~\ref{figS:mixing_profiles} quantify the mixing by the length of the interface, the share of mixed fluid, the distribution and lateral spectrum of $Y_h$, and the second moments of variable-density turbulence.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_mixing.pdf}
+    \caption{(a) Interface length $L_c / L_y$ of the contour $Y_h = 1/2$. (b) Mixed-fluid share $f_m$, the share of the cells of the layer ($0.01 < \Yb < 0.99$) with $0.1 < Y_h < 0.9$. (c) Probability density of $Y_h$ in the layer. (d) Lateral spectrum $E_Y(n_m)$ of $Y_h$ averaged over the rows of the layer. Panels (a) and (b) are sampled every $0.28\,\tau_0$, and panels (c) and (d) are at $t / \tau_0 = 1.13$. The iLES are on their own grids and the neural solvers on the $392 \times 280$ grid. Gray shading: beyond the validated window of the marching solver ($t / \tau_0 > 0.99$), whose curves are faded there and in (c) and (d).}
+    \label{figS:mixing}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_mixing_profiles.pdf}
+    \caption{Second moments at $t / \tau_0 = 1.13$. (a) Density--specific-volume correlation $b$. (b) Mass flux $a_x / U_0$. (c) Favre normal stresses $R_{xx} / U_0^2$ and $R_{yy} / U_0^2$. The iLES are on their own grids and the neural solvers on the $392 \times 280$ grid. The curves of the marching solver are faded, since this time lies beyond the validated window ($t / \tau_0 \le 0.99$).}
+    \label{figS:mixing_profiles}
+\end{figure}
+
+\ifshort
+Up to $t / \tau_0 = 1.13$, the interface lengthens about as much in the iLES as in the hard-IC solutions. The interface of the iLES then lengthens further as it rolls up, and the iLES also mixes more, by a margin that depends on the grid. The mixed-fluid share quoted in Section~4.4 counts the whole domain with the wider band $0.05 < Y_h < 0.95$, so it differs from $f_m$. The iLES field keeps the single-mode symmetry to round-off, so the spectrum holds only the harmonics $n_m = 4$, 8, 12, \ldots, which the iLES line joins. The layer of the baseline reaches both walls, so the probability density and the spectrum of this solver cover the whole domain. The high $f_m$ of the baseline and the rising $f_m$ of the soft-IC solver come from a diffusing, nearly flat interface, not from mixing by the flow.
+\else
+Up to $t / \tau_0 = 1.13$, the interface lengthens about as much in the iLES as in the hard-IC solutions ($L_c / L_y = 3.57$ for $\Npts = 280$ and 3.74 for 1120, against 3.53 for the hard-IC network and 3.55 for the marching solver at that time). The networks are evaluated on the $392 \times 280$ grid, where the lengths agree within 0.01 with those on the $784 \times 560$ grid of Table~6. As the iLES interface rolls up through the turbulent transition ($t_\mathrm{\Theta} / \tau_0 = 1.50$, Fig.~9), the length reaches 9.3 ($\Npts = 280$) and 13.4 (1120) at $t / \tau_0 = 1.69$, against 6.2 for the marching solver. The iLES also mixes more, by a margin that depends on the grid. On $\Npts = 280$, $f_m$ stays at 0.11--0.13 to $t / \tau_0 = 1.13$ and reaches 0.26 at $t / \tau_0 = 1.69$, whereas, on $\Npts = 1120$, where the interface stays thinner, it falls from 0.13 at $t = 0$ to 0.073 at $t / \tau_0 = 1.13$ and rises to 0.12 at $t / \tau_0 = 1.69$. The share in the hard-IC solutions falls because the interface stays thin in a widening layer (0.065 for the network and 0.063 for the marching solver at $t / \tau_0 = 1.13$, 0.046 at 1.69 for the marching solver). Between $Y_h = 0.1$ and 0.9, the probability density of the hard-IC solvers averages 0.08, against 0.15 for the iLES on $\Npts = 280$ and 0.09 on 1120. The mixed-fluid shares quoted in Section~4.4 count the whole domain with the wider band $0.05 < Y_h < 0.95$, so they differ from $f_m$. The iLES field keeps the single-mode symmetry to round-off, so the spectrum holds only the harmonics $n_m = 4$, 8, 12, \ldots, which the iLES line joins. The soft- and hard-IC solvers break that symmetry at up to $2 \times 10^{-3}$ of $E_Y(4)$ (modes $n_m \le 20$ between the harmonics; $3 \times 10^{-4}$ for the marching solver), and the spectrum of the baseline peaks at $n_m = 1$ ($E_Y(1) = 165\,E_Y(4)$). The layer of the baseline reaches both walls ($\Yb = 0.02$ and 0.98 there at $t / \tau_0 = 1.13$), so the probability density and the spectrum of this solver cover the whole domain, $0 \le x \le 8.8$. The high $f_m$ of the baseline (0.23 at $t / \tau_0 = 0.28$, 0.18 at 1.13) and the rising $f_m$ of the soft-IC solver (0.13 at $t = 0$, 0.17 at $t / \tau_0 = 1.13$, 0.21 at 1.69) come from a diffusing, nearly flat interface ($L_c / L_y = 1.02$ and 1.39 at $t / \tau_0 = 1.13$), not from mixing by the flow.
+\fi
+
+\FloatBarrier % Figs. S9 and S10 before Section S3.5
+
+\subsection{Mean profiles}
+
+Figures~\ref{figS:profile_evolution_baseline}--\ref{figS:profile_evolution_iles} show the profiles averaged over $y$ of each solver separately, with the density, the pressure, the hydrostatic residual, and the kinetic energy that Fig.~7 leaves out, and Fig.~\ref{figS:profile_evolution} sets the baseline, the soft-IC solver, and the single hard-IC network against the iLES on $\Npts = 280$ up to $t / \tau_0 = 3.95$, the last field output of that simulation. The marching solver is drawn up to $t / \tau_0 = 0.99$, the end of the validated window, in Fig.~\ref{figS:profile_evolution_marching} only.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution_baseline.pdf}
+    \caption{Profiles averaged over $y$ of the baseline neural solver ($196 \times 140$ grid) every $0.56\,\tau_0$ from $t = 0$ to $t / \tau_0 = 5.64$ (color bar) and of the exact initial state on the same grid (red dashed). (a) Heavy-fluid fraction. (b) Mixing fraction. (c) Density. (d) Mean-pressure change from the exact initial $\overline{p}_0$. (e) Normalized hydrostatic residual $r$, on $[-1, 1]$ (zero in hydrostatic balance and, at $t > 0$, the dynamic part of the mean momentum balance). (f) Kinetic energy.}
+    \label{figS:profile_evolution_baseline}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution_soft.pdf}
+    \caption{Profiles averaged over $y$ of the soft-IC neural solver every $0.56\,\tau_0$ from $t = 0$ to $t / \tau_0 = 5.64$ (color bar). The grid, the panels, and the exact initial state (red dashed) are as in Fig.~\ref{figS:profile_evolution_baseline}.}
+    \label{figS:profile_evolution_soft}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution_marching.pdf}
+    \caption{Profiles averaged over $y$ of the single-mode time-marching neural solver (hard IC) every $0.14\,\tau_0$ from $t = 0$ to $t / \tau_0 = 0.99$, the end of the validated window (color bar). The panels are as in Fig.~\ref{figS:profile_evolution_baseline}, with (b) on $0 \le \Theta \le 0.25$. The fluid starts at rest, so (f) has no curve at $t = 0$.}
+    \label{figS:profile_evolution_marching}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution_iles.pdf}
+    \caption{Profiles averaged over $y$ of the single-mode iLES ($\Npts = 280$, $392 \times 280$ grid) every $0.56\,\tau_0$ from $t = 0$ to $t / \tau_0 = 3.95$, the last field output of the iLES (color bar). The panels are as in Fig.~\ref{figS:profile_evolution_baseline}, with (e) on $[-8, 8]$ instead of $[-1, 1]$. The fluid starts at rest, so (f) has no curve at $t = 0$.}
+    \label{figS:profile_evolution_iles}
+\end{figure}
+
+\FloatBarrier % Figs. S11-S14 first: Fig. S15 then opens the page of Section S4
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution.pdf}
+    \caption{Profiles averaged over $y$ of the single-mode iLES ($\Npts = 280$, every $0.56\,\tau_0$ up to $t / \tau_0 = 3.95$, color bar) and of the neural solvers at $t / \tau_0 = 1.13$ and 3.95 (the last iLES field output). The hard-IC network, trained on $0 \le t / \tau_0 \le 1.13$, is drawn at $t / \tau_0 = 1.13$ only. The marching solver, validated to $t / \tau_0 = 0.99$, is shown in Fig.~\ref{figS:profile_evolution_marching} instead. Panels (a)--(d) are as in Fig.~\ref{figS:profile_evolution_baseline}. (e) The rms velocity $|\mathbf{u}|_\mathrm{rms}$ over $y$. (f) Normalized hydrostatic residual $r$, with the neural solvers and the exact state on $[-1, 1]$ (clipped beyond) and the iLES on the right axis.}
+    \label{figS:profile_evolution}
+\end{figure}
+
+%% ===================================================================
+\section{Multi-mode perturbation}
+\label{secS:multimode}
+
+Figures~\ifshort\ref{figS:mm_fields_late} and~\ref{figS:profile_evolution_multimode}\else\ref{figS:mm_fields}--\ref{figS:profile_evolution_multimode}\fi{} complement Fig.~10. Up to $t / \tau_0 = 0.85$, the end of Fig.~10, the iLES grid hardly matters. On $\Npts = 560$ and 1120, every mode amplitude lies within 0.13\% of that on $\Npts = 280$, the width within 0.06\%, and the fitted growth rates agree to four significant digits. Later, the mixing differs between the grids (Table~\ref{tblS:iles}). The turbulent transition comes later on the finer grids, and the global mixing fraction at $t / \tau_0 = 1.69$ falls with resolution, whereas, at $t / \tau_0 = 2.26$, the widths agree within 3\%. Figure~\ref{figS:mm_fields_late} shows the maps of all four grids through the transition.
+
+\ifshort\else % Fig. S16
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_mm_fields.pdf}
+    \caption{Heavy-fluid mass fraction $Y_h$ of the multi-mode case ($n_m = 2$, 3, 5, and 7 with $a_m = 0.08$, 0.06, 0.05, and 0.04) at $t / \tau_0 = 0$, 0.28, 0.56, and 0.85 (the end of the validated window of the marching solver), on the $392 \times 280$ grid. Rows: iLES ($\Npts = 280$) and the neural solvers with a soft IC, a hard IC (one network), and a hard IC with time marching.}
+    \label{figS:mm_fields}
+\end{figure}
+\fi
+
+\begin{sidewaysfigure}
+    \centering
+    \includegraphics[width=\textheight]{figS_mm_fields_late.pdf}
+    \caption{Heavy-fluid mass fraction $Y_h$ of the multi-mode iLES at $t / \tau_0 = 1.13$, 1.69, 2.26, 2.82, 3.39, and 3.95\ifshort\else, continuing Fig.~\ref{figS:mm_fields},\fi{} on the grids $\Npts = 140$, 280, 560, and 1120 (rows). The simulation on $\Npts = 140$ starts from a thicker interface, $\Delta = 2 L_x / 212$ instead of $2 L_x / 256$.}
+    \label{figS:mm_fields_late}
+\end{sidewaysfigure}
+
+\FloatBarrier % Figs. S16 and S17 first: Fig. S18 then opens the page of Section S5
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_profile_evolution_multimode.pdf}
+    \caption{Profiles averaged over $y$ of the multi-mode time-marching neural solver (hard IC) every $0.14\,\tau_0$ from $t = 0$ to $t / \tau_0 = 0.85$, the end of the validated window (color bar). The panels are as in Fig.~\ref{figS:profile_evolution_baseline}, with the height cut to the layer, $3.0 \le x \le 5.4$. The fluid starts at rest, so (f) has no curve at $t = 0$.}
+    \label{figS:profile_evolution_multimode}
+\end{figure}
+
+%% ===================================================================
+\section{The vortex roll-up stage}
+\label{secS:vortex_rollup}
+
+\subsection{Diagnosis of the missing vortex roll-up}
+\label{secS:vortex_rollup_diag}
+
+Figure~\ref{figS:vortex_rollup_diag} documents the diagnosis of Section~5.2 for the one $\approx\nobreak 1.1\,\tau_0$ window of the single-mode neural solver, a single network trained for 1500 epochs on $0 \le t / \tau_0 \le 1.13$ with the settings of the first window of the marching solver, which covers the same interval with four windows of $0.28\,\tau_0$. It is compared with the iLES on $\Npts = 560$ and 1120 and with a network of the same architecture fitted by regression to the iLES fields. In the iLES, the overhangs appear at $t / \tau_0 = 0.85$, with a fold fraction (Section~3.4) of $F_3 = 0.014$, and they have curled into caps by $t / \tau_0 = 1.13$, with $F_3 = 0.26$--0.27 and $F_5 = 0.086$ on both grids. The contour of the one $\approx\nobreak 1.1\,\tau_0$ window crosses each column once and is 18\% shorter than that of the iLES at that time. The vortex sheet of this window carries 0.93--1.10 times the net circulation of the iLES sheet for $0.14 \le t / \tau_0 \le 1.13$ but is 1.43--1.77 interface thicknesses thick, against 0.68--0.93 for the iLES, and 21--41\% of $\int\, |\omega_z| \, \dd A$ lies in pure fluid more than $4\,\Delta$ from the layer, against at most 0.6\% for the iLES. The network fitted to the iLES snapshot at $t / \tau_0 = 1.13$ reproduces the curled caps ($F_5 = 0.086$, with a relative $L_2$ error of $2.3 \times 10^{-3}$ in $Y_h$), so the network can represent them. At $t / \tau_0 = 0.85$, the shell between 2 and $8\,\Delta$ from the interface of the one $\approx\nobreak 1.1\,\tau_0$ window holds 38\% of the residual but only 14\% of the collocation points, and the 1500 epochs were too few, since four times as many lower the training loss by a factor of about eight. With windows of $0.28\,\tau_0$, the marching solver keeps the vortex sheet as thin as that of the iLES (0.77--0.91 interface thicknesses for $t / \tau_0 \le 0.56$, against 0.83--0.93), with 6--10\% of $\int\, |\omega_z| \, \dd A$ in pure fluid, and forms the first overhangs but no curled caps (Section~\ref{secS:vortex_rollup_experiments}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_vortex_rollup_diag_maps.pdf}
+    \caption{Vortex roll-up diagnosis of the single-mode neural solver with one $\approx\nobreak 1.1\,\tau_0$ window. Panels (c)--(h) follow on the next page. Maps over one wavelength in $y$ (vertical axis). (a) iLES and the window. (b) A network of the same architecture fitted to the iLES snapshot. The PDE points of the window within $|t / \tau_0 - 0.85| < 0.07$, with four wavelengths folded into one, are drawn over the layer $0.01 < Y_h < 0.99$ (dark gray) and the band within $4\,\Delta$ of it (light gray). The squared residual $r^2$ is the sum of the squares of the five scaled residuals of Section~3.1 (not the hydrostatic residual $r$ of Fig.~\ref{figS:profile_evolution_baseline}). Lines: the contour $Y_h = 1/2$.}
+    \label{figS:vortex_rollup_diag}
+\end{figure}
+
+\begin{figure}[htbp]
+    \ContinuedFloat
+    \centering
+    \includegraphics[width=\textwidth]{figS_vortex_rollup_diag_lines.pdf}
+    \caption{(Continued.) The fitted network (dashed in (c)--(e)) is the one trained on the iLES fields of $0 < t / \tau_0 \le 1.13$ (Table~6), not that of (b). (c, d) Lateral spectra of $Y_h$ and $\omega_z$. (e) Vorticity across the spike stem, normal to the interface. (f) Thicknesses of the vortex sheet, $\delta_\omega$, and of the interface (10--90\%), $\delta_Y$, on the stem. (g) Squared residual $r^2$, $|\omega_z|$, and collocation-point density, each over its domain mean, against the distance from the interface. (h) PDE loss of the window on the collocation points in use, 20 epochs after they were drawn (fitted points), and on newly drawn points (unseen points).}
+\end{figure}
+
+\subsection{Experiments on window length, training budget, and the vortex roll-up stage}
+\label{secS:vortex_rollup_experiments}
+
+The diagnosis points first to the training at early times rather than to that of the later windows. Six experiments test this for the single mode. All use the network of the hard-IC solver and are compared with the one $\approx\nobreak 1.1\,\tau_0$ window of Section~\ref{secS:vortex_rollup_diag}. The cap stage is the interval $0.85 \le t / \tau_0 \le 1.13$, in which the caps of the iLES curl. The experiments are as follows:
+\begin{itemize}
+    \item \textit{Window length.} The marching solver has six windows of $0.28\,\tau_0$ from $t = 0$, each trained for 1500 epochs, which gives each unit of time four times the training. Because the input normalization spans the window, the temporal Fourier features also vary four times faster.
+    \item \textit{Training budget.} The window $0 \le t / \tau_0 \le 1.13$ is trained for 6000 epochs, as many as the marching solver spends on this interval, with the learning-rate schedule stretched accordingly, and is followed by windows of $0.28\,\tau_0$.
+    \item \textit{Causal weights.} The windows of the marching solver are trained with a causal weighting of the residual in time within each window \cite{WangCausal2024}.
+    \item \textit{Start from iLES data.} In this data-assisted diagnostic, the first network is fitted by regression to the five fields of the iLES ($\Npts = 560$) at $t / \tau_0 = 0.85$. Windows of $0.14\,\tau_0$, trained on the equations alone, continue from that state. The result is called the iLES-seeded solution.
+    \item \textit{Epochs at the cap stage.} From the state of the marching solver at $t / \tau_0 = 0.85$, two windows of $0.14\,\tau_0$ are trained for 4500 instead of 1500 epochs each such that $0.85 \le t / \tau_0 \le 1.13$ receives six times the epochs of the marching solver. The warm-ups of the learning rate and of the band sampling are stretched from 50 and 200 to 150 and 600 epochs.
+    \item \textit{Points at the cap stage.} The same two windows are trained for 1500 epochs each, twice the epochs per unit of time of the marching solver, with 12288 instead of 6144 points per draw and with half instead of a quarter of them in the band around the current layer.
+\end{itemize}
+The first four experiments are continued to $t / \tau_0 = 1.69$, past the stall of the iLES width\ifshort, and the two at the cap stage end at $t / \tau_0 = 1.13$. \else, and are drawn in Fig.~\ref{figS:vortex_rollup_experiments}. The two at the cap stage end at $t / \tau_0 = 1.13$ and are not drawn. \fi A solution meets the goal if (i) the residual stays below the pass level in every bin; (ii) the solution forms overhangs from $t / \tau_0 = 0.96$ ($F_3 \ge 0.05$) and curled caps by $t / \tau_0 = 1.13$ ($F_5 \ge 0.05$); (iii) $h$, $a_b$, and $a_s$ stay within 10\% of the iLES on $0.56 \le t / \tau_0 \le 1.13$; and (iv) once the caps form, the width stalls near $t / \tau_0 = 1.35$--1.52, as in the iLES.
+
+\begin{table}[htbp]
+\footnotesize
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Vortex roll-up measures at $t / \tau_0 = 1.13$ of the experiments of Section~\ref{secS:vortex_rollup_experiments}, with those of the iLES and of the one $\approx\nobreak 1.1\,\tau_0$ window (columns as in Table~6). $F_3$, $F_5$: fold fractions (Section~3.4). $L_c$: length of the contour $Y_h = 1/2$. $\delta_\omega$, $\delta_Y$: thicknesses of the vortex sheet and of the interface (10--90\%), medians over 24 cuts normal to the contour. Pure-fluid share: the part of $\int\, |\omega_z| \, \dd A$ that lies more than $4\,\Delta$ from the layer. $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$: residual ratio on the two halves of $0.85 \le t / \tau_0 < 1.13$ (one value: the whole interval), for one draw of the points or, for the iLES-seeded solution, integrated over a fine grid as for the inverse networks of Table~6. A dash: not evaluated.}
+\label{tblS:vortex_rollup}
+\vspace{2pt}
+\begin{tabular}{lccccccc}
+\hline
+ & $F_3$ & $F_5$ & $L_c / L_y$ & $\delta_\omega / \Delta$ & $\delta_Y / \Delta$ & Pure-fluid share & $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$ \\ \hline
+\noalign{\vspace{2pt}}
+iLES, $\Npts = 560$ & 0.27 & 0.086 & 3.70 & 0.75 & 0.90 & 0.001 & -- \\
+iLES, $\Npts = 1120$ & 0.26 & 0.086 & 3.74 & 0.68 & 0.89 & 0.001 & -- \\[2pt]
+One $\approx\nobreak 1.1\,\tau_0$ window & 0 & 0 & 3.04 & 1.58 & 0.72 & 0.21 & 0.30 \\
+Marching solver (window length) & 0.095 & 0 & 3.55 & 0.76 & 0.68 & 0.07 & 0.48, 0.65 \\
+One $\approx\nobreak 1.1\,\tau_0$ window, $4\times$ epochs & 0 & 0 & 3.66 & 0.67 & 0.68 & 0.06 & 0.037, 0.055 \\
+Marching solver, causal weights & 0.088 & 0 & 3.51 & 0.84 & 0.70 & 0.08 & 0.39, 24 \\
+iLES-seeded at $t / \tau_0 = 0.85$ & 0.125 & 0.025 & 3.17 & 0.80 & 1.35 & 0.15 & 28, 27 \\
+Marching solver, cap stage $3\times$ epochs & 0.116 & 0 & 3.57 & 0.74 & 0.68 & 0.04 & 0.096, 0.13 \\
+Marching solver, cap stage $2\times$ points & 0.104 & 0.004 & 3.57 & 0.76 & 0.68 & 0.06 & 0.22, 0.40 \\
+\hline
+\end{tabular}
+\end{table}
+
+\ifshort\else % how the measures are taken
+The measures are taken against the iLES on $\Npts = 1120$, whose part at the acoustic Courant number of 1, before the stop at $t / \tau_0 = 2.07$, covers all times considered here. In the text below, the fold fractions $F_3$ and $F_5$ are evaluated on the $784 \times 560$ grid, on which the fields of $\Npts = 1120$ are sampled. Table~\ref{tblS:vortex_rollup}, like Table~6, gives the measures of the iLES on its own grid ($F_3 = 0.26$ instead of 0.27 for $\Npts = 1120$). The tip amplitudes of all these solutions come from the $196 \times 140$ evaluation grid. For the marching solver, their errors against the iLES differ from those of the tips of Fig.~9, measured on the grid of $\Npts = 1120$, by up to 1.1 percentage points in $a_b$ and 0.7 in $a_s$.
+\fi
+
+\textit{Outcome.} No solution meets the goal (Table~\ref{tblS:vortex_rollup}). The window length brings the largest gain. The marching solver comes closest to the iLES, with a residual ratio on $0 \le t / \tau_0 < 0.56$ about a tenth of that of the one $\approx\nobreak 1.1\,\tau_0$ window. Four times the epochs on that window lower its residual ratio by a factor of 5 to 7, but the solution forms no overhang up to $t / \tau_0 = 1.41$, and the spikes and then the bubbles run ahead of those of the iLES. Causal weights change little up to $t / \tau_0 = 0.99$. Later, the weights, whose tolerance is fixed, leave the end of each window untrained. In the iLES-seeded solution, the training on the equations keeps and extends the overhangs, but the caps curl less than in the iLES, and the interface moves toward a thicker, smoother state, consistent with the overestimated thickness in the inverse problem (Section~6.3). The fitted starting state is only approximately in balance, so this solution shows that the present training does not carry the caps, not that the equations cannot. At the cap stage, more epochs or more points lower the residual enough to pass the residual check, but the caps do not curl, and the growth does not change. Because both experiments also halve the window length, the gain of the extra epochs or points cannot be separated from that of the shorter windows.\ifshort\else\ The following paragraphs give the details.\fi
+
+\ifshort\else % Fig. S20 and the paragraph on the folds
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{figS_vortex_rollup_experiments_lines.pdf}
+    \caption{Experiments on the single-mode vortex roll-up stage (Section~\ref{secS:vortex_rollup_experiments}). Panel (e) follows on the next page. (a) Mixing width. (b) Growth velocity. (c) Fold fractions $F_3$ and $F_5$ (iLES: $\Npts = 560$ only). (d) Residual ratio $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$ in bins of $0.14\,\tau_0$, for one draw of the points. Gray shading: $t / \tau_0 > 0.99$, beyond the validated window of the marching solver, whose curves in (a)--(c) are faded there, as are those of the one $\approx\nobreak 1.1\,\tau_0$ window from $t / \tau_0 = 1.13$ on. From $t / \tau_0 \approx 1.04$ on, the solution with causal weights no longer satisfies the equations.}
+    \label{figS:vortex_rollup_experiments}
+\end{figure}
+
+\begin{figure}[htbp]
+    \ContinuedFloat
+    \centering
+    \includegraphics{figS_vortex_rollup_experiments_maps.pdf}
+    \caption{(Continued.) (e) Heavy-fluid mass fraction $Y_h$ of the iLES ($\Npts = 560$) and of the five solutions of (a)--(d) on the $784 \times 560$ grid, over two wavelengths. Light-gray line: the contour $Y_h = 1/2$ of the iLES. Light-gray frames: the marching solver at $t / \tau_0 = 1.13$ and 1.41, beyond the validated window, and the other solutions at 1.41.}
+\end{figure}
+
+\textit{Folds.} In the iLES, $F_3$ grows from 0.014 at $t / \tau_0 = 0.85$ to 0.27 at 1.13 and 0.84 at 1.69, and $F_5$ from 0 to 0.086 and 0.73 (Fig.~\ref{figS:vortex_rollup_experiments}c). The marching solver reaches $F_3 = 0.095$ at $t / \tau_0 = 1.13$ and 0.23 at 1.69, with $F_5 = 0$ up to $t / \tau_0 = 1.13$ and at most 0.011 later. The one $\approx\nobreak 1.1\,\tau_0$ window forms no overhang up to $t / \tau_0 = 1.55$ ($F_3 = 0.002$ at 1.69), and the same window trained four times longer forms overhangs only after $t / \tau_0 = 1.41$ ($F_3 = 0.027$ and $F_5 = 0$ at 1.69). The iLES-seeded solution keeps $F_3$ between 0.070 and 0.33 from $t / \tau_0 = 0.99$ on, with $F_5$ at most 0.025. With causal weights, $F_3$ follows that of the marching solver up to $t / \tau_0 = 1.13$ (0.088). The curl that appears after $t / \tau_0 = 1.41$ ($F_5 = 0.15$ at 1.69) comes from windows that no longer satisfy the equations, with a residual ratio above 1 from $t / \tau_0 \approx 1.04$ on. The two cap-stage solutions reach $F_3 = 0.052$ and 0.050 at $t / \tau_0 = 0.99$ and 0.116 and 0.104 at 1.13 (three times the epochs, twice the points), with $F_5 = 0$, except 0.004 at 1.13 with twice the points, where the contour grazes the flank of a stem in two columns. As in the marching solver, their folds are lips on the bubble shoulders. There, the marching solver folds about half as many columns as the iLES, 53 against 96 of 560 at $t / \tau_0 = 1.13$. The folds at the spike tips, which span 104 columns in the iLES, are missing.
+\fi
+
+\textit{Growth.} On $0 \le t / \tau_0 \le 0.56$, the marching solver stays closest to the iLES, with $h$ within 0.12\% and the tip amplitudes within 2.6\%. The one $\approx\nobreak 1.1\,\tau_0$ window trained four times longer keeps $h$ within 0.9\% and the tip amplitudes within 8.9\%, whereas the window with the original budget lags by up to 15\% in $h$ and 13\% in $a_b$. On $0.56 \le t / \tau_0 \le 1.13$, the marching solver moves ahead of the iLES, by up to 7.4\% in $h$ and 13.6\% in $a_s$, and the longer-trained window by about twice as much, while the one $\approx\nobreak 1.1\,\tau_0$ window still lags in $h$ and $a_b$. At $t / \tau_0 = 1.13$, the layer of the longer-trained window is 14\% wider than that of the iLES and the layer of the one $\approx\nobreak 1.1\,\tau_0$ window 10\% narrower.\ifshort\else\ On $1.13 \le t / \tau_0 \le 1.69$, all three layers grow three to five times as fast as that of the iLES and become too wide, by up to 30\% for the marching solver and the one $\approx\nobreak 1.1\,\tau_0$ window and 54\% for the longer-trained window. The iLES-seeded solution stays within 6.6\% in $h$ and 9.6\% in $a_b$ and $a_s$, with a growth velocity that holds at $(0.37$--$0.46)\,U_0$ from $t / \tau_0 = 0.99$ on. None of the solutions stalls. The smallest $|\dd h/\dd t|$ on $1.35 \le t / \tau_0 \le 1.52$ is $0.78\,U_0$ (marching solver), $1.26\,U_0$ (one $\approx\nobreak 1.1\,\tau_0$ window), $1.28\,U_0$ (four times the epochs), and $0.40\,U_0$ (iLES-seeded), against $0.006\,U_0$ in the iLES. With causal weights, the network no longer satisfies the equations there. The two cap-stage solutions end at $t / \tau_0 = 1.13$, before the stall, with errors in $h$ and $a_s$ (7.2 and 13.0--13.2\%) close to those of the marching solver (7.4 and 13.6\%).\fi
+
+\ifshort\else % the residual in bins
+\textit{Residual.} In bins of $0.14\,\tau_0$, the ratio $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$ of the marching solver is 0.017--0.13 on $0 \le t / \tau_0 < 0.85$, 0.48 on $0.85 \le t / \tau_0 < 0.99$, 0.65 on $0.99 \le t / \tau_0 < 1.13$, and 1.6--3.1 on $1.13 \le t / \tau_0 < 1.69$, so this solver passes the residual check up to $t / \tau_0 = 0.99$. The ratio of the one $\approx\nobreak 1.1\,\tau_0$ window is 0.24--0.35 on $0 \le t / \tau_0 < 1.13$ and 0.96--1.35 later, and that of the same window trained four times longer is 0.037--0.060 on $0 \le t / \tau_0 < 1.13$ and 0.82--1.7 later. That of the iLES-seeded solution is 27--79 from $t / \tau_0 = 0.85$ on, part of it from the fitted starting state, which is only approximately in balance. With causal weights, it is 0.017--0.39 up to $t / \tau_0 = 0.99$, 18--24 on $0.99 \le t / \tau_0 < 1.13$, and $5 \times 10^{2}$ to $1.6 \times 10^{6}$ later (two draws of the points). With three times the epochs, the ratio is 0.096 and 0.13 on $0.85 \le t / \tau_0 < 0.99$ and $0.99 \le t / \tau_0 < 1.13$ (0.099 and 0.14 for a second draw of the points) and 0.14--0.25 when restricted to the layer $0.01 < Y_h < 0.99$. With twice the points, it is 0.22 and 0.40 for both draws and 0.24--0.48 in the layer, against 0.77--2.1 for the marching solver. Every bin of every solution on $1.13 \le t / \tau_0 < 1.69$ lies above the pass level 0.5.
+\fi
+
+\ifshort\textit{Residual check.} \else \textit{Three tests.} By the three tests of Section~3.4, taken against $\Npts = 1120$, the marching solver agrees with the iLES up to $t / \tau_0 \approx 0.96$. The residual passes up to $t / \tau_0 = 0.99$, the spike amplitude runs more than 10\% ahead of that of the iLES from $t / \tau_0 \approx 0.96$ on, and, at $t / \tau_0 = 0.99$, $F_5$ is 0, whereas that of the iLES ($\Npts = 560$) has reached 0.057. The one $\approx\nobreak 1.1\,\tau_0$ window agrees up to $t / \tau_0 \approx 0.39$ (the width and bubble amplitude fall more than 10\% behind those of the iLES at 0.42), and the same window trained four times longer up to $t / \tau_0 \approx 0.59$ (the spikes run more than 10\% ahead from 0.62 on). The two cap-stage solutions agree about as long as the marching solver. They pass the residual check up to $t / \tau_0 = 1.13$, but their $F_5$ is 0 at $t / \tau_0 = 0.99$, and their spike amplitudes run more than 10\% ahead from $t / \tau_0 \approx 0.96$--1.02 on. \fi The residual check alone does not reveal the missing vortex roll-up. Both solutions with one $\approx\nobreak 1.1\,\tau_0$ window pass every bin of $0 \le t / \tau_0 < 1.13$ without a single overhang, and the two cap-stage solutions pass both bins of $0.85 \le t / \tau_0 < 1.13$ without curled caps.
+
+%% ===================================================================
+\section{Inverse problem}
+\label{secS:inverse}
+
+
+Section~\ref{secS:twins} verifies the inverse solver of Section~6 on synthetic observations, \ifshort\else Section~\ref{secS:inverse_all} gives the errors of every inverse solution, \fi and Section~\ref{secS:loop} counts the forward simulations of an optimization loop around a flow solver.\ifshort\else\ Figure~\ref{figS:inverse_data} shows the observed fields.\fi
+
+\ifshort\else % Fig. S21
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_inverse_data.pdf}
+    \caption{Observations of the inverse neural solver: heavy-fluid mass fraction $Y_h$ of each truth at its observation times, with the contour $Y_h = 1/2$ in white. Rows 1--3: the twins, forward hard-IC neural-solver solutions (the multi-mode twin with time marching). Rows 4 and 5: the iLES truths ($\Npts = 560$). The thickness test E3 (Section~6.3) and one of the two multi-mode iLES solutions observe only the first three times.}
+    \label{figS:inverse_data}
+\end{figure}
+\fi
+
+\subsection{Synthetic observations}
+\label{secS:twins}
+
+The inverse solver of Section~6.1 was first tested on synthetic observations of three twins, forward hard-IC neural-solver solutions whose initial interface is known\ifshort\else\ (Fig.~\ref{figS:inverse_data}, rows 1--3)\fi. The linear twin, observed at four instants up to $t / \tau_0 = 0.68$, is the single mode with $a_0 = 0.05$ of Section~4.3. The nonlinear twin, observed at $t / \tau_0 = 0.28$, 0.56, 0.85, and 1.13, is the single hard-IC network for $a_0 = 0.5$. The multi-mode twin, observed at four instants up to $t / \tau_0 = 0.56$, is the time-marching solution for the interface of Fig.~1b. Because each twin is itself a neural-solver solution, these tests separate the identifiability of the interface and the behavior of the optimization from the accuracy of the solver.
+
+\ifshort\else % variants with a soft IC, contour data, and a prior; Fig. S22
+The tests also cover three variants that the main text does not use, namely a soft initial condition, contour data, and a smoothness prior. The training problem is then
+\begin{align}
+    (\bm{\theta}^{\ast}, \bm{\xi}^{\ast}) = \arg\min_{\bm{\theta}, \bm{\xi}} \Big[ & \omega_\mathrm{data} \mathcal{L}_\mathrm{data} + \omega_\mathrm{PDE} \mathcal{L}_\mathrm{PDE} + \omega_\mathrm{IC} \mathcal{L}_\mathrm{IC}(\bm{\xi}) \nonumber \\
+    & + \omega_\mathrm{BC} \mathcal{L}_\mathrm{BC} + \omega_\mathrm{R} \sum_{m}\, n_m^2 a_m^2 \Big] \; ,
+    \label{eqS:inverse}
+\end{align}
+with the network parameters $\bm{\theta}$, the interface parameters $\bm{\xi}$ (Section~6.1), $\omega_\mathrm{data} = 10$, the data loss of Eq.~(23), and the other loss terms of Section~3.1. With the hard IC, $\omega_\mathrm{PDE} = 1$, and the terms $\mathcal{L}_\mathrm{IC}$ and $\mathcal{L}_\mathrm{BC}$ are absent, as in Section~6.1. With the soft IC, the initial state of the current estimate of $\bm{\xi}$ is the target of $\mathcal{L}_\mathrm{IC}(\bm{\xi})$, and $\bm{\xi}$ receives gradients only through this term. The loss weights are then those of the forward soft-IC solver, the wall loss imposes $u = 0$ and the composition but not $v = 0$, and the interface parameters are held at their starting values for the first 10\% of the epochs and trained at constant rates afterward, 0.003 for the coefficients and 0.001 for $\ln(\Delta)$. The last term of Eq.~\eqref{eqS:inverse} is the smoothness prior, which penalizes the higher modes. It is used with $\omega_\mathrm{R} = 10^{-2}$ in some tests and with $\omega_\mathrm{R} = 0$ in all others.
+
+Contour data are the crossings of the iso-line $Y_h = 1/2$ on 2048 columns $y = \mathrm{const}$, as an image of the interface would show them. The network value of $Y_h$ at these points is compared with $1/2$. Because the observed values are all equal, $s_d$ in Eq.~(23) is set to $1/2$. The linear start (Section~6.1) fits the interface to the points by least squares. The contour is the level set $\psi = 0$ whatever the value of $\Delta$, so contour data constrain the thickness only through a weak effect on the dynamics. The hard-IC tests with contour data therefore hold $\Delta$ at the true value. In all other tests, $\Delta$ is learned.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_inverse_spectra.pdf}
+    \caption{Initial perturbation recovered by the inverse neural solver from synthetic observations of the linear twin (a, d, g), the nonlinear twin (b, e, h), and the multi-mode twin (c, f, i), forward hard-IC solutions. The three legends give the colors (data), the bar fills and symbols (IC map, start, prior, and truth), and the line styles (IC map, start, and truth). There, `linear start' is the starting estimate from linear theory (Section~6.1), not the linear twin. (a)--(c) Recovered amplitudes $a_m$ without the smoothness prior. The two soft-IC solutions from the random start stall and are left out of (b). (d)--(f) Amplitude error $|a_m - a_{m,\mathrm{true}}| / a_{m,\mathrm{true}}$ of every solution. A solution with the prior stands left of its counterpart without it. (g)--(i) Recovered interface $\eta_0 - L_x / 2$ against the truth. Only the soft-IC solutions from the random start use the prior.}
+    \label{figS:inverse_spectra}
+\end{figure}
+\fi
+
+\ifshort The\else Without the prior, the\fi{} interfaces of the linear and multi-mode twins are recovered from the random start\ifshort\ (Section~6.1)\else\ (Figs.~\ref{figS:inverse_spectra}a, c and~\ref{figS:inverse_convergence}a, c)\fi. The recovered amplitude of the linear twin falls below the true value by 0.13\%\ifshort\ without noise and by 1.1\% with observations that carry\else\ with field data, by 0.38\% with contour data, and by 1.1\% with field data that carry\fi{} Gaussian noise of 5\% of the standard deviation of the observed $Y_h$. The data misfit ends below the noise variance, so the network absorbs part of the noise. The four multi-mode amplitudes end within about 1\% of the true values, and the four modes absent from the twin carry almost no energy. The hard-IC solver also learns the thickness. From a start at twice the true thickness, $\Delta$ ends within 2.3\% of the true value for both twins. Each recovered solution stays within 0.8\% of its twin in every mode from the first observation on, and the largest departures lie at $t = 0$, which no observation covers\ifshort\else\ (Fig.~\ref{figS:inverse_convergence}g, i)\fi.
+
+\ifshort
+For the nonlinear twin, the start decides the outcome. From the random start, which gives a nearly flat interface, the optimization reaches the large-amplitude data through a thick interface of small amplitude. Training then stalls at an amplitude 26\% below the true value, with $\Delta$ at 2.5 times the true value. From the linear start, the solution ends within 0.4\% of the true amplitude, although the amplitude of the start itself lies 7.3\% below the true value, mainly because the nonlinear mode ($k a_0 = 2$) grows more slowly than linear theory predicts. The thickness then ends 5.0\% too large.
+\else
+The smoothness prior reduces every recovered amplitude, the more so the higher the mode number (Fig.~\ref{figS:inverse_spectra}d--f), to as much as 3.29\% below the true value for the multi-mode twin and 5.3\% below it for the nonlinear twin from the linear start, and it barely changes the energy of the false modes. From a suitable start, field or contour data at four instants determine all eight modes without a prior, which here only lowers the accuracy of the amplitudes.
+
+For the nonlinear twin, the start decides the outcome (Figs.~\ref{figS:inverse_spectra}b, e, h and~\ref{figS:inverse_convergence}b, e, h). From the random start, training stalls at amplitudes 26\% (hard IC) and 34--64\% (soft IC with the prior) below the true value; $\Delta$ ends at 2.5--7.3 times the true value; and a false mode $n_m = 8$, the harmonic of the true mode, appears. Starting from a nearly flat interface, the optimization reaches the large-amplitude data through a thick interface of small amplitude, and a fast transient before the first observation brings the solution close to the data (Fig.~\ref{figS:inverse_convergence}h). The final PDE loss is eight times that of the twin. At this loss, the observations, which begin at $t / \tau_0 = 0.28$, do not determine $a_4(0)$. From the linear start and without the prior, all three nonlinear solutions end within 0.7\% of the true amplitude, although the amplitude of the start itself lies 7.2--7.3\% below the true value, mainly because the nonlinear mode ($k a_0 = 2$) grows more slowly than linear theory predicts. The thickness then ends 5.0\% too large with the hard IC and 36\% with the soft IC, which holds the initial state of $\bm{\xi}$ only approximately. The soft-IC and hard-IC tests also differ in the input features, the sampling, the learning rates, the loss weights, and the enforcement of the wall conditions, so this difference cannot be attributed to the initial condition alone.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_inverse_convergence.pdf}
+    \caption{Convergence of the inverse neural solver for the linear twin (a, d, g), the nonlinear twin (b, e, h), and the multi-mode twin (c, f, i) of Fig.~\ref{figS:inverse_spectra}, one solution per data type, IC map, and start. In the legend, `linear start' is the starting estimate from linear theory, not the linear twin. Only the soft-IC solutions from the random start use the smoothness prior. (a)--(c) Recovered over true amplitude against epoch, for $n_m = 4$ (linear and nonlinear twins) and $n_m = 2$, 3, 5, and 7 (multi-mode twin). (d)--(f) Ratio $\Delta / \Delta_\mathrm{true}$ of the solutions that learn the thickness. With contour data, the hard-IC solutions hold it at the true value. From the linear start, it ends at 1.36 with the soft IC (upper line in (e)) and at 1.05 with the hard IC (lower line). (g)--(i) Ratio $a_m(t) / a_{m,\mathrm{true}}(t)$ of the recovered solution to the twin against time.}
+    \label{figS:inverse_convergence}
+\end{figure}
+\fi
+
+\ifshort\else % Section S6.2, Table S3, and Fig. S24
+\subsection{Errors of all inverse solutions}
+\label{secS:inverse_all}
+
+Table~\ref{tblS:inverse} and Fig.~\ref{figS:inverse_summary} give the errors of every inverse solution, for the twins of Section~\ref{secS:twins} and for the iLES cases of Section~6.2, including the three thickness tests E1--E3 of Section~6.3. E1 observes the $\Npts = 560$ case at 16 evenly spaced snapshots from $t / \tau_0 = 0.28$ to 1.13. E2 observes it at 8192 instead of 2048 points per snapshot. E3 observes it only at the first three times and is therefore trained only up to $t / \tau_0 = 0.85$, before the caps form. The multi-mode iLES is observed both at all four times and, as in E3, only at the first three. The twelve snapshots that E1 adds come from the stored half-precision frames of the same simulation, within $2.4 \times 10^{-4}$ of the double-precision fields. The observed fields on $\Npts = 280$ and 1120 are not drawn because they look the same as those on $\Npts = 560$ at the scale of Fig.~\ref{figS:inverse_data}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{Errors of every inverse solution (Fig.~\ref{figS:inverse_summary}). Truth: the twin (Section~\ref{secS:twins}) or the iLES, labeled by $\Npts$. Data: field data ($Y_h$ at 2048 points per observation time), with Gaussian noise of 5\% of the standard deviation of the observed $Y_h$ where stated, or contour data. The solutions on iLES data observe four snapshots, at $t / \tau_0 = 0.28$, 0.56, 0.85, and 1.13, unless a row states otherwise. IC map: hard (output ansatz) or soft (loss penalty). Start: the random or the linear start (Section~6.1). Prior: coefficient $\omega_\mathrm{R}$ of the smoothness prior in Eq.~\eqref{eqS:inverse} (0: no prior). Amplitude error: $|a_4 / a_{4,\mathrm{true}} - 1|$, or $\|\mathbf{a} - \mathbf{a}_\mathrm{true}\| / \|\mathbf{a}_\mathrm{true}\|$ for the multi-mode truths. Phase error: that of the dominant mode, in radians. Thickness error: $|\Delta / \Delta_\mathrm{true} - 1|$. Fixed: $\Delta$ held at the true value, in three tests with contour data. False energy: $\sum\, a_m^2$ over the modes absent from the truth, divided by $\sum\, a_{m,\mathrm{true}}^2$.}
+\label{tblS:inverse}
+\begin{tabular}{lllll rrrr}
+\hline
+Truth & Data & IC map & Start & Prior & Amplitude & Phase error & Thickness & False \\
+ & & & & & error & (rad) & error & energy \\
+\hline
+linear twin & field & hard & random & $10^{-2}$ & 0.013 & $4.8 \times 10^{-5}$ & 0.011 & $1.8 \times 10^{-6}$ \\
+linear twin & field & hard & random & 0 & $1.3 \times 10^{-3}$ & $1.3 \times 10^{-4}$ & 0.012 & $1.5 \times 10^{-6}$ \\
+linear twin & field, noise 5\% & hard & random & $10^{-2}$ & 0.024 & $1.0 \times 10^{-3}$ & 0.024 & $1.8 \times 10^{-4}$ \\
+linear twin & field, noise 5\% & hard & random & 0 & 0.011 & $8.2 \times 10^{-4}$ & 0.022 & $2.0 \times 10^{-4}$ \\
+linear twin & contour & hard & random & $10^{-2}$ & 0.018 & $2.8 \times 10^{-4}$ & fixed & $3.5 \times 10^{-7}$ \\
+linear twin & contour & hard & random & 0 & $3.8 \times 10^{-3}$ & $6.9 \times 10^{-5}$ & fixed & $4.3 \times 10^{-7}$ \\
+\hline
+nonlinear twin & field & soft & random & $10^{-2}$ & 0.34 & $8.5 \times 10^{-3}$ & 1.6 & $3.3 \times 10^{-3}$ \\
+nonlinear twin & contour & soft & random & $10^{-2}$ & 0.64 & $8.8 \times 10^{-3}$ & 6.3 & $1.4 \times 10^{-3}$ \\
+nonlinear twin & field & soft & linear & 0 & $1.7 \times 10^{-3}$ & $1.2 \times 10^{-3}$ & 0.36 & $4.4 \times 10^{-5}$ \\
+nonlinear twin & field & hard & random & $10^{-2}$ & 0.30 & $5.3 \times 10^{-3}$ & 1.5 & $5.9 \times 10^{-3}$ \\
+nonlinear twin & field & hard & random & 0 & 0.26 & $5.9 \times 10^{-4}$ & 1.5 & 0.010 \\
+nonlinear twin & field & hard & linear & $10^{-2}$ & 0.053 & $4.5 \times 10^{-4}$ & 0.041 & $1.3 \times 10^{-4}$ \\
+nonlinear twin & field & hard & linear & 0 & $3.6 \times 10^{-3}$ & $2.8 \times 10^{-4}$ & 0.050 & $6.6 \times 10^{-5}$ \\
+nonlinear twin & contour & hard & linear & 0 & $6.6 \times 10^{-3}$ & $1.1 \times 10^{-3}$ & fixed & $7.1 \times 10^{-5}$ \\
+\hline
+multi-mode twin & field & hard & random & $10^{-2}$ & 0.012 & $1.2 \times 10^{-3}$ & 0.020 & $2.0 \times 10^{-6}$ \\
+multi-mode twin & field & hard & random & 0 & $4.0 \times 10^{-3}$ & $9.2 \times 10^{-4}$ & 0.023 & $1.4 \times 10^{-6}$ \\
+\hline
+iLES, $\Npts = 280$ & field & hard & linear & 0 & $9.0 \times 10^{-4}$ & $3.3 \times 10^{-4}$ & 0.17 & $3.2 \times 10^{-5}$ \\
+iLES, $\Npts = 560$ & field & hard & linear & 0 & $2.5 \times 10^{-3}$ & $2.0 \times 10^{-3}$ & 0.14 & $1.2 \times 10^{-4}$ \\
+iLES, $\Npts = 1120$ & field & hard & linear & 0 & $5.1 \times 10^{-3}$ & $3.1 \times 10^{-3}$ & 0.17 & $1.5 \times 10^{-4}$ \\
+iLES, $\Npts = 560$ & field, 16 snapshots (E1) & hard & linear & 0 & $2.8 \times 10^{-4}$ & $2.3 \times 10^{-3}$ & 0.099 & $1.6 \times 10^{-5}$ \\
+iLES, $\Npts = 560$ & field, 8192 points (E2) & hard & linear & 0 & $2.2 \times 10^{-3}$ & $3.5 \times 10^{-4}$ & 0.14 & $8.3 \times 10^{-5}$ \\
+iLES, $\Npts = 560$ & field, 3 snapshots (E3) & hard & linear & 0 & $3.0 \times 10^{-4}$ & $1.2 \times 10^{-3}$ & 0.043 & $5.0 \times 10^{-6}$ \\
+\hline
+iLES multi-mode, $\Npts = 560$ & field & hard & random & 0 & 0.016 & $2.6 \times 10^{-3}$ & 0.097 & $1.9 \times 10^{-5}$ \\
+iLES multi-mode, $\Npts = 560$ & field, 3 snapshots & hard & random & 0 & $5.5 \times 10^{-3}$ & $7.6 \times 10^{-5}$ & 0.054 & $4.0 \times 10^{-6}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_inverse_summary.pdf}
+    \caption{Errors of every inverse solution against its truth, as defined in Table~\ref{tblS:inverse}. (a) Relative amplitude error of the dominant mode (multi-mode truths: of the amplitude vector). (b) Phase error of the dominant mode. (c) Thickness error, `fixed' where $\Delta$ was held at the true value. (d) False energy of the modes absent from the truth. Rows name the data. The hard-IC map, the random start, and no smoothness prior apply unless stated otherwise.}
+    \label{figS:inverse_summary}
+\end{figure}
+
+
+
+In every pair of twin solutions with and without the smoothness prior, the prior raises the amplitude error, by a factor of up to about 15 for the nonlinear twin from the linear start. The iLES cases use no prior. Their amplitude errors are at most about 0.5\% for the single mode and 1.6\% for the multi-mode interface, and every recovered single-mode amplitude but that of E3 lies above the true value. The thickness errors are 14--17\% for the single mode with four snapshots, against 5.0\% for the nonlinear twin from the linear start, and they are lowest, 4--5\%, when only the first three snapshots are observed.
+\fi
+
+\subsection{Forward simulations in an optimization loop}
+\label{secS:loop}
+
+Section~6.4 compares the inverse network with an optimization loop around a flow solver. The number of forward simulations in such a loop was counted with two fast models of the interface in place of the flow solver. In the first, each mode of wavenumber $k$ grows from rest at the rate $(\At g k)^{1/2} (1 + k \Delta)^{-1/2}$ estimated for a diffuse interface (Section~2.2) until the bubble and spike velocities saturate at the values of potential flow \cite{Goncharov2002}, and a second harmonic represents the asymmetry between bubbles and spikes. In the second, the interface is a periodic vortex sheet released from rest in the Boussinesq limit, with a velocity kernel regularized over the thickness $\Delta$ \cite{Krasny1986}, so the modes interact, and the sheet rolls up. Both models place a $\tanh$ profile of thickness $\Delta$ across the interface. The unknowns $\bm{\xi}$, the observation times, the share of the observation points in the layer, the two starts, and the bounds of $\Delta$ are those of the inverse network. Each observation time contributes 512 points instead of 2048. The observations come from the same model with the true interface, without noise, so the test counts the iterations of the loop and does not measure the accuracy that a flow solver would reach with data from another source. The gradients are forward differences, which take 17 simulations on top of the one at the current estimate. The two optimizers, used with the default settings of \texttt{SciPy}, are a trust-region least-squares method, which exploits the derivatives of all observed values, and the bounded variant of L-BFGS \cite{Liu1989} (L-BFGS-B), which uses only the gradient of the misfit.
+
+Every loop converges to the true interface (Table~\ref{tblS:loop}a). The least-squares method takes about 110 simulations for the single mode from the linear start and about 200 for the multi-mode interface from the random start, in both models, and L-BFGS takes two to six times as many. The amplitudes come within 1\% of the true values earlier, but, without the truth, the loop cannot tell when. Table~\ref{tblS:loop}b gives the cost of the least-squares loop with the iLES as the flow solver, against the 3.3~core-hours of one inverse network on four snapshots. Both costs are those of a single optimization. The simulations of one gradient can be computed in parallel, which reduces the wall time but not the core-hours. From the random start, both optimizers also recover the large-amplitude single mode, whereas the training of the inverse network stalls there (Section~\ref{secS:twins}). In these models, the observations thus determine the interface from either start.
+
+\begin{table}[htbp]
+\footnotesize
+\centering
+\setlength{\tabcolsep}{5pt}
+\caption{Optimization loop around a flow solver. (a) Number of forward simulations, those of the finite differences included, until every amplitude is within 1\% of the true value and until the optimizer converges, for three draws of the observation points and of the random start. (b) Cost of the least-squares loop to convergence, with the iLES to $t / \tau_0 = 1.13$ as the forward simulation, for the single mode from the linear start and the multi-mode interface from the random start. Ratio: cost of the loop divided by that of one inverse network (3.3~core-hours).}
+\label{tblS:loop}
+\vspace{2pt}
+\begin{tabular}{llcccc}
+\multicolumn{6}{l}{(a) Number of forward simulations} \\
+\hline
+ & & \multicolumn{2}{c}{Least squares} & \multicolumn{2}{c}{L-BFGS} \\
+Interface, start & Model & within 1\% & converged & within 1\% & converged \\ \hline
+\noalign{\vspace{2pt}}
+Single mode, linear start & growing modes & 19 & 108 & 127 & 594--666 \\
+ & vortex sheet & 37 & 108 & 55 & 216--234 \\[2pt]
+Multi-mode, random start & growing modes & 127--145 & 198--216 & 343--379 & 612 \\
+ & vortex sheet & 127--163 & 198--216 & 235--289 & 396--450 \\[2pt]
+Single mode, random start & growing modes & 182--200 & 271--307 & 577--1333 & 990--1728 \\
+ & vortex sheet & 182--199 & 253--270 & 433--523 & 594--684 \\
+\hline
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{rcccccc}
+\multicolumn{7}{l}{(b) Cost of the least-squares loop} \\
+\hline
+ & \multicolumn{3}{c}{Single mode, linear start} & \multicolumn{3}{c}{Multi-mode, random start} \\
+$\Npts$ & iLES [core-hr] & Loop [core-hr] & Ratio & iLES [core-hr] & Loop [core-hr] & Ratio \\ \hline
+\noalign{\vspace{2pt}}
+140 & 0.013 & 1.4 & 0.42 & 0.012 & 2.3--2.5 & 0.70--0.77 \\
+280 & 0.091 & 9.8 & 3.0 & 0.088 & 17--19 & 5.3--5.8 \\
+560 & 1.3 & 140 & 43 & 1.3 & 250--280 & 77--84 \\
+1120 & 14 & 1500 & 450 & 13 & 2700--2900 & 800--880 \\
+\hline
+\end{tabular}
+\end{table}
+
+%% ===================================================================
+\section{Cost}
+\label{secS:cost}
+
+%% figS_cost.pdf: copy of results/figures/supp/cost.pdf (rtpinn/figs/perf.py), drawn from the cost tables of
+%% the quiet pass of 2026-11-15 with its re-measurement of 2026-11-16; the caption numbers follow the [cost] lines
+%% of the figure log. Timings flagged by the pass's 3 % rules but repeating within 5 % are drawn filled (REPEAT_TOL_PCT).
+Figure~\ref{figS:cost} plots the costs of Table~4, the peak memory, and the storage against the grid. Each configuration was timed on the otherwise idle machine, with the ranks or threads of the production case. The iLES was timed over 30 to 150 time steps from the state at $t / \tau_0 = 1.69$, after a warm-up of two minutes. On $\Npts = 1120$, the times per step of the two interfaces agree within 1\%, so the multi-mode iLES on the coarser grids is priced at the time per step of the single mode. For the timing, the training windows were trained for 85 (single mode) or 120 (multi-mode) epochs, of which the last third was timed, after a warm-up of 70 to 100~s. The cost is the median time per step or epoch over the repeats, up to three, multiplied by the number of steps or epochs of the production case, plus the setup and the output. The repeats agree within 5\%, except for one of the three repeats of the second training window, which does not affect the median. The third training window was timed once.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_cost.pdf}
+    \caption{Cost, peak memory, and storage of the iLES and the time-marching neural solver to $t / \tau_0 = 0.85$ against the grid $\Npts$. (a, b) Cost (Table~4), in total for the iLES and, for the marching solver, of the training of the three windows plus the evaluation at the 31 iLES output times (train+evaluation) or of the evaluation alone. (c) Cost ratio, train+evaluation over iLES. (d) Peak memory, summed over the ranks for the iLES and the training peak for the marching solver. (e) Storage of the fields at these 31 times, as iLES snapshots or network weights. In (d) and (e), one iLES series serves both interfaces. Markers are offset sideways.}
+    \label{figS:cost}
+\end{figure}
+
+Averaged over the four grids, the cost of the time stepping of the iLES grows as about $\Npts^{3.5}$. This is faster than the ideal $\Npts^3$ of an explicit method in two dimensions because the time per point and step also rises with the grid. The training of the marching solver does not depend on the grid, and the evaluation contributes less than 4\% of the total on the three coarser grids but 13\% (single mode) and 22\% (multi-mode) on the finest. At the longer horizons $t_h / \tau_0 = 1.13$ and 1.69, the ratios of Table~4 change by at most 16\%. By interpolation, the two solvers cost the same at $\Npts \approx 900$ (single mode) and 800 (multi-mode).
+
+%% ===================================================================
+\section{Training obstacles and remedies}
+\label{secS:obstacles}
+
+This section expands Section~5.1. It \ifshort gives \else reviews spectral bias and the remedies proposed for it (Section~\ref{secS:spectral}), \fi the pathologies of the present optimization with the remedies tried here (Section~\ref{secS:pathologies} and Table~\ref{tblS:failure_modes}), the effect of these remedies when they are added one at a time (Section~\ref{secS:remedies}), and the measures behind high-precision PINN solutions of the Euler equations, with those used here and the memory that limits the choice of the optimizer (Section~\ref{secS:euler} and Table~\ref{tblS:optimizers}).
+
+\ifshort\else % Section S8.1
+\subsection{Spectral bias}
+\label{secS:spectral}
+
+In the limit of infinite width, training a network by gradient descent on a squared loss is a linear evolution in function space governed by the neural tangent kernel $\mathbf{K}$, and the component of the error along an eigenvector of $\mathbf{K}$ with eigenvalue $\mu_i$ decays as $\exp(-\mu_i s)$, where $s$ is the training time scaled by the learning rate \cite{Jacot2018}. For standard architectures and inputs, the eigenvalues decrease rapidly with the frequency of the eigenvector, so high-frequency components are learned exponentially more slowly than low-frequency ones \cite{Rahaman2019, Luo2021}. For residual-based training, the relevant kernel includes the differential operator of the residual, and the disparity between eigenvalues of the different loss terms leads to stiff training dynamics \cite{WangNTK2022}. Spectral bias in physics-informed training is therefore not only representational but also dynamical, since it depends on the optimizer as well as on the architecture \cite{Khodakarami2026_2}.
+
+RTI is a demanding case because the spectral content of the target grows in time, from a single mode to a broadband turbulent spectrum. The standard remedies change either the representation or the optimization. Fourier-feature embeddings map the inputs to $[\sin(\mathbf{b}_j \cdot \mathbf{x}), \cos(\mathbf{b}_j \cdot \mathbf{x})]$ for a set of frequencies $\mathbf{b}_j$, which shifts the kernel spectrum toward the target frequencies \cite{Tancik2020, Wang2021}. Sinusoidal (SIREN) activations \cite{Sitzmann2020} and adaptive activations \cite{Jagtap2020} act similarly. In a comparison of optimizers and activations, Khodakarami et al.\ \cite{Khodakarami2026_2} found that SIREN activations outperform $\tanh$ under first-order optimization and that the choice of activation matters less under quasi-second-order (SOAP) and second-order (self-scaled Broyden) optimization. For the Korteweg--de Vries equation, these optimizers reduced the error by roughly three and five orders of magnitude, respectively, relative to Adam. For the present problem, the reduced influence of the activation under SOAP carries over, whereas the advantage of SIREN under first-order optimization does not (Section~\ref{secS:optgrid}).
+\fi
+
+\subsection{Pathologies of the present optimization}
+\label{secS:pathologies}
+
+\begin{table*}[t!]
+\footnotesize
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Shortcomings observed in the neural solvers, their likely causes, the remedies tried here with their outcomes, and further remedies. Outcomes are for the single mode on $0 \le t / \tau_0 \le 1.13$ unless stated (Sections~\ref{secS:remedies} and~\ref{secS:vortex_rollup_experiments}). Ratios are $\mathcal{L}_\mathrm{PDE} / \mathcal{L}_\mathrm{f}$, the PDE loss over that of the initial state frozen in time.}
+\vspace{2pt}
+\begin{tabular}{L{0.20\textwidth}L{0.17\textwidth}L{0.33\textwidth}L{0.24\textwidth}}
+\hline
+Observation & Likely cause & Tried here: outcome & Further remedies \\ \hline
+\noalign{\vspace{2pt}}
+IC term carries 95\% of the baseline's final loss; IC errors up to 20\% & Loss imbalance; soft constraints & Scaling, interface-band IC points, gradient-norm weights, SOAP: IC errors 0.01--0.1\%. Hard-IC map: IC and wall-$u$ errors zero to round-off & NTK-based weighting \cite{WangNTK2022, Hou2023} \\ \rowgap
+Perturbation lost, or decaying with a soft IC ($a_4 / a_4(0) = 0.70$--0.82 at $t / \tau_0 = 1.13$) & Drift toward the flat hydrostatic state, an exact steady solution & Hard-IC map: the mode grows ($a_4 / a_0 = 2.67$ at $t / \tau_0 = 1.13$; ratio 0.16) & -- \\ \rowgap
+Large residual: ratio 50.5 for the baseline, 2.2--5.7 for the Adam-trained solvers of \ifshort Section~\ref{secS:remedies}\else Fig.~\ref{figS:ablation}\fi{} that hold the initial interface & Ill-conditioned loss; first-order optimizer & SOAP: ratio from 2.17 to 0.60 among the enhancements, 0.60 against 0.82 for Adam in the optimizer grid; FP64: unchanged; L-BFGS stage: 0.69 & SS-eSOAP, then SS-Broyden \cite{WangG2026, Urban2025, Ganeshram2026}; natural gradient \cite{Muller2023, Guzman2025} \\ \rowgap
+Spurious velocity and vorticity at $t = 0$ & Soft initial constraints & Soft-IC solver: $|\mathbf{u}|_\mathrm{rms} / U_0 \le 8 \times 10^{-3}$, against up to 0.22 for the baseline. Hard-IC map: start at rest & -- \\ \rowgap
+Periodicity mismatch 0.03 (baseline) & Periodicity as a loss term & Exact periodic embedding: $3 \times 10^{-7}$ (FP32), $6 \times 10^{-16}$ (FP64) & -- \\ \rowgap
+Multi-mode perturbation hardly grows over a long training interval & Long training interval, without temporal causality & Time marching in windows of $0.28\,\tau_0$: all four modes grow. Causal weights with growing horizons on a single-mode network with fewer points: ratio from 0.43 to 0.91; within the windows of the marching solver: no gain up to $t / \tau_0 \approx 0.99$, later window ends left untrained (fixed tolerance) & Adaptive windows \cite{Wang2025} \\ \rowgap
+No curled caps; vortex sheet 1.4--1.8 times the interface thickness in the one $\approx\nobreak 1.1\,\tau_0$ window & Training at early times and at the cap stage; under-sampled shell around the interface & Windows of $0.28\,\tau_0$ from $t = 0$ (marching solver): thin sheet, width within 2\% up to $t / \tau_0 = 0.85$, first overhangs, no curled caps. One $\approx\nobreak 1.1\,\tau_0$ window trained $4\times$ longer: residual 5--7 times lower, no overhang. Second $\approx\nobreak 1.1\,\tau_0$ window retrained with $4\times$ the epochs, shorter windows, width 256, or $2\times$ the points: lower residual, no caps, faster growth. From $t / \tau_0 = 0.85$, windows of $0.14\,\tau_0$ with $3\times$ the epochs or $2\times$ the points: residual 1.6--5 times lower, no curled caps & Loss term for the vorticity equation; points in the shell outside the interface and at the spike tips \\ \rowgap
+Adequacy of the network size & Untuned architecture & Bayesian optimization (linear case): default $128 \times 8$ kept. Regression fits of this network hold the caps & Residual-adaptive architectures \cite{WangPirate2024} \\ \rowgap
+Residual check passed by an evolution that departs from the iLES & Ratio insensitive to sheet thickness and caps & -- & Combined test of residual, growth, and vortex roll-up (Section~3.4) \\
+\hline
+\end{tabular}
+\label{tblS:failure_modes}
+\end{table*}
+
+Beyond spectral bias, the training of the baseline and soft-IC solvers shows several features of the optimization problem that are common to PINNs \cite{Krishnapriyan2021, WangTeng2021}. Table~\ref{tblS:failure_modes} collects them with the remedies tried here and their outcomes.
+\ifshort\else % the pathologies one by one
+\begin{itemize}
+    \item \textit{Loss imbalance.} At the end of training, the initial-condition term carries 95\% of the baseline's weighted loss (Fig.~3), and the predicted initial state misses the targets by up to 20\% (relative $L_2$ errors in $\rho$, $p$, and $Y_h$; Section~\ref{secS:remedies}). Gradients of the individual loss terms differ in magnitude and direction, and a fixed weighting cannot balance them throughout training \cite{WangTeng2021}.
+    \item \textit{Degenerate and decaying solutions.} A flat interface in hydrostatic balance is an exact, if unstable, steady solution of the governing equations, so a network that loses the perturbation can reach a small residual. The `+ scaling and Xavier' step of the series of enhancements (Section~\ref{secS:remedies}) does so. There, the interface has lost the mode at $t = 0$ ($a_4(0) / a_0 = 0.0024$), and the PDE loss on $0 \le t / \tau_0 \le 1.13$ is 0.91 times that of the initial state frozen in time. The solvers of this series that hold the initial interface let the mode decay instead ($a_4 / a_4(0) = 0.70$--0.82 at $t / \tau_0 = 1.13$), and, at $a_0 = 0.01$, the soft-IC solver does not grow the mode at all (Fig.~5). The laterally homogenized state of the baseline (Figs.~6 and~8) is not of this kind. The PDE loss on the same interval is 50.5 times that of the frozen state, and the initial-condition term dominates the weighted loss. In studies of the Euler equations, explicit constraints exclude trivial solutions \cite{Ganeshram2026}. Here, the hard-IC map prevents the loss of the single mode, but not the decay of the higher modes in the single multi-mode network (Section~4.6).
+    \item \textit{Inconsistent constraints.} The initial targets are consistent with the equations. The initial pressure is hydrostatic for the $y$-averaged density, in the neural solvers and in \texttt{pyranda} alike (Section~2.3). The tangential no-slip condition, however, is not consistent with the inviscid equations (Section~2.2), and the baseline and soft-IC solvers still impose it, whereas the hard-IC solvers impose only $u = 0$. Constraints that cannot be satisfied simultaneously produce conflicting gradients and an irreducible loss.
+    \item \textit{Long time horizon.} The baseline and soft-IC solvers minimize the residual over $0 \le t / \tau_0 \le 5.64$ at once. Nothing in the loss requires the solution at late times to follow from the solution at early times, so the network can reduce late-time residuals with a smooth state before it has resolved the early dynamics \cite{WangCausal2024}. The clearest case is the single multi-mode hard-IC network on $0 \le t / \tau_0 \le 1.69$, whose modes hardly grow although they grow in windows of $0.28\,\tau_0$ (Section~4.6). A final L-BFGS stage on the soft-IC solver shows this trade-off. It lowered the training PDE loss by 11\% but raised the PDE loss on $0 \le t / \tau_0 \le 1.13$ from 0.60 to 0.69 times that of the frozen state. Time marching removes the long horizon (Section~\ref{secS:remedies}).
+    \item \textit{First-order optimization at low precision.} Adam uses only diagonal, first-moment, and second-moment information and, in stiff problems, typically stalls at modest accuracy \cite{Khodakarami2026_2, Jnini2026, Urban2025}. Single-precision arithmetic bounds the accuracy that improved optimizers can reach \cite{Xu2025}, although, at the present residual levels, double precision changed little (Section~\ref{secS:remedies}).
+    \item \textit{Training budget and sampling.} Each window of the single-mode marching solver is trained for 1500 epochs. The one $\approx\nobreak 1.1\,\tau_0$ window, trained for as long, is undertrained, since four times the epochs lower the residual by a factor of 5 to 7, and the shell around the interface, where much of the residual lies, holds few collocation points. Sections~5.2 and~\ref{secS:vortex_rollup_experiments} connect both to the thick vortex sheet at early times and thereby to the missing vortex roll-up. At the cap stage, three times the epochs per window or twice the points, half of them in the band around the current layer, lower the residual but do not curl the caps (Section~\ref{secS:vortex_rollup_experiments}).
+\end{itemize}
+\fi
+
+\subsection{Remedies tested on the present problem}
+\label{secS:remedies}
+
+\ifshort\else % Fig. S26
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figS_ablation.pdf}
+    \caption{Series of enhancements for the single mode on $0 \le t / \tau_0 \le 1.13$. Above the separator, each row adds one change to the row above, all with a soft IC. The row `+ FP64' is the soft-IC solver of the other figures. Below the separator: the single hard-IC network, which also changes walls, loss weights, and horizon, and the marching solver. (a) Relative $L_2$ IC errors $\varepsilon_0$ at $t = 0$. (b) Errors $\varepsilon_b$ of the boundary conditions, namely the rms wall velocity $u / U_0$, the wall error of $Y_h$ (soft-IC rows only), and the periodicity mismatch. (c) Residual ratio. (d) Amplitude $a_4 / a_0$ at $t / \tau_0 = 1.13$. (e) Relative rms errors $\varepsilon_\mathrm{iLES}$ against iLES ($\Npts = 1120$, also in (d)). Markers of a row are offset vertically, and open markers stand for values below $10^{-12}$.}
+    \label{figS:ablation}
+\end{figure}
+\fi
+
+\ifshort The enhancements of the soft-IC solver (Section~3.2) were added to the baseline one at a time and evaluated\else Figure~\ref{figS:ablation} shows the effect of the enhancements of the soft-IC solver (Section~3.2), added to the baseline one at a time,\fi{} for the single mode on $0 \le t / \tau_0 \le 1.13$. Scaling of the inputs, outputs, and residuals, with Xavier initialization, lowers the PDE loss from 50.5 to 0.91 times that of the initial state frozen in time, but the interface has lost the mode (Section~\ref{secS:pathologies}). Fourier features with exact periodicity, initial points concentrated at the interface, gradient-norm loss weights, and sampling by the residual-based adaptive distribution (RAD) then restore the initial interface and bring the errors of the initial condition to 0.5--1.4\% and the wall errors to order $10^{-3}$ or less, at the price of a larger residual, 2.2--5.7 times that of the frozen state. SOAP, introduced together with a tenfold learning rate, warm-up, and gradient clipping, lowers the residual to 0.60 and the errors of the initial and wall conditions by one to two further orders of magnitude. This is the largest reduction of the residual among the \ifshort solvers\else rows\fi{} that hold the initial interface. Double precision leaves the residual and the errors of the initial condition unchanged and lowers only the periodicity mismatch, to round-off, while a gradient takes about twice as long. The two solutions also start from different weights because the random numbers differ between the precisions. A final stage of 500 L-BFGS iterations, which the soft-IC solver does not use elsewhere, raises the residual to 0.69.
+
+\ifshort
+Over the whole interval, only the two hard-IC solvers both stay below the pass level and grow the mode, the single network with a ratio of 0.16 and the marching solver with 0.19. They also come closest to the iLES on $\Npts = 1120$ in $h$, $a_b$, and $\bar{\Theta}$. The step from the soft to the hard initial condition also changes the input features, the sampling, the learning rate, the walls, the loss weights, and the horizon, so the improvement cannot be attributed to the map alone. That every soft-IC solver of the series allows the mode to decay, whatever the residual, nevertheless points to the soft initial condition. At the smaller amplitude $a_0 = 0.05$, a soft-IC network with the settings of Section~\ref{secS:linear} does grow the mode, although more slowly than linear theory predicts (Section~4.3).
+\else
+Over the whole interval, only the two hard-IC rows both stay below the pass level and grow the mode, the single network with a ratio of 0.16 and the marching solver with 0.19. The marching solver, in the last row of Fig.~\ref{figS:ablation}, is a solver of its own rather than a further enhancement. The errors of both rows in the initial condition, the wall velocity, and the periodicity are negligible. Against the iLES on $\Npts = 1120$ (Fig.~\ref{figS:ablation}d, e), the two hard-IC rows also come closest. At $t / \tau_0 = 1.13$, their $a_4 / a_0$ is 1.06 and 1.07 times that of the iLES, and the relative rms errors in $h$, $a_b$, and $\bar{\Theta}$ are 0.015--0.064, against 0.12--7.4 for the soft-IC rows. The step across the separator also changes the input features, the sampling, the learning rate, the walls, the loss weights, and the horizon, so the improvement cannot be attributed to the map alone. That every soft-IC row allows the mode to decay, whatever the residual, nevertheless points to the soft initial condition. At the smaller amplitude $a_0 = 0.05$, a soft-IC network with the settings of Section~\ref{secS:linear} does grow the mode, although more slowly than linear theory predicts (Section~4.3).
+\fi
+
+The multi-mode interface also requires time marching because the modes hardly grow in a single network (Section~4.6). For the single mode, which one network already grows, marching does not extend the interval on which the residual passes the check ($t / \tau_0 \le 0.99$, against 1.13 for one network), but it brings the width and the vortex sheet close to those of the iLES up to $t / \tau_0 \approx 0.85$ (Sections~4.5 and~5.2).
+
+\subsection{Lessons from high-precision PINN solutions of the Euler equations}
+\label{secS:euler}
+
+The most demanding recent use of PINNs is the search for self-similar finite-time singularities of the incompressible Euler equations, where the approximate profile must be accurate enough to serve as the starting point of a computer-assisted stability proof \cite{WangY2023, WangY2025, Ganeshram2026, Duruisseaux2026}. This accuracy requires a combination of measures \cite{Ganeshram2026}. Between them, the present solvers use several of these measures, namely hard constraints, adaptive loss weights, adaptive sampling, double precision, and a curvature-aware optimizer, SOAP (Section~3.2). Boosting and self-scaled optimizers were not used. \ifshort
+For the Euler profile of Ganeshram et al.\ \cite{Ganeshram2026}, training with Adam stalled at a mean-squared residual of order $10^{-4}$. The self-scaled SOAP variant SS-eSOAP \cite{WangG2026} reached order $10^{-6}$ for about 15\% more cost per step, and a final refinement with the self-scaled Broyden method \cite{AlBaali1998, Urban2025} reached order $10^{-10}$.
+\else
+Each measure addresses a pathology of Section~\ref{secS:pathologies}:
+\begin{itemize}
+    \item \textit{Constraints (hard constraints used here).} Soft constraints in the loss (far-field decay, a smoothness-promoting penalty on the residual gradient, and an explicit non-triviality term) and hard constraints in the ansatz (parity symmetry) steer the optimization away from trivial and degenerate solutions.
+    \item \textit{Adaptive loss weighting (used here).} Schedules let the relative importance of the objectives evolve during training.
+    \item \textit{Double precision (used here).} The higher precision reduces round-off in the derivatives computed by automatic differentiation and improves the quality of the gradients \cite{Xu2025}.
+    \item \textit{Boosting (not used here).} Whenever training reaches a plateau, a new network is trained to correct the residual of the frozen sum of the earlier networks. One difficult global problem thus becomes a sequence of easier correction problems that can use different architectures or local support \cite{Fang2024, WangLai2024}.
+    \item \textit{Adaptive sampling (used here).} Collocation points are concentrated where the solution varies rapidly, added where the residual is largest \cite{Wu2023}, and resampled less often during quasi-Newton optimization, whose curvature estimates are built from past iterates.
+    \item \textit{Self-scaled, curvature-aware optimizers (SOAP used here, without self-scaling).} The residual losses of PINNs tend to be stiff and ill-conditioned, and an optimizer that uses only first-order information, such as Adam, can stagnate on them. Methods that also exploit curvature information can keep lowering the loss beyond that point, at a higher cost per iteration \cite{Ganeshram2026}. For the Euler profile of that work, training with Adam stalled at a mean-squared residual of order $10^{-4}$. The self-scaled SOAP variant SS-eSOAP \cite{WangG2026} reached order $10^{-6}$ for about 15\% more cost per step, and a final refinement with the self-scaled Broyden method \cite{AlBaali1998, Urban2025} reached order $10^{-10}$.
+\end{itemize}
+\fi
+
+\ifshort\begin{table*}[h!]\else\begin{table*}[t!]\fi
+\footnotesize
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Optimization paradigms for training PINNs with $P$ parameters. Memory and cost are for one iteration, and $m \times n$ is the size of a layer's weight matrix.}
+\vspace{2pt}
+\begin{tabular}{L{0.13\textwidth}L{0.18\textwidth}L{0.13\textwidth}L{0.13\textwidth}L{0.18\textwidth}L{0.18\textwidth}}
+\hline
+Paradigm & Representative methods & Memory & Cost & Convergence & Typical objective \\ \hline
+\noalign{\vspace{2pt}}
+First-order & SGD, Adam \cite{Kingma2015} & $\mathcal{O}(P)$ & $\mathcal{O}(P)$ & Linear or sublinear; stalls at modest accuracy & Generalization;\newline wide, flat minima \\ \smallrowgap
+Structured preconditioning & Shampoo~\cite{Gupta2018}, SOAP~\cite{Vyas2025}, SS-eSOAP~\cite{WangG2026} & $\mathcal{O}(\sum\, (m^2 + n^2))$ & $\mathcal{O}(\sum\, (m^3 + n^3))$, amortized & Improved conditioning at moderate cost & Scalable curvature-aware training \\ \smallrowgap
+Quasi-Newton & BFGS, SS-BFGS, SS-Broyden \cite{AlBaali1998, Urban2025} & $\mathcal{O}(P^2)$ & $\mathcal{O}(P^2)$ & Superlinear & High-accuracy refinement \\ \smallrowgap
+Newton-type & Newton, Gauss--Newton, natural gradient \cite{Muller2023, Guzman2025} & $\mathcal{O}(P^2)$ & $\mathcal{O}(P^3)$ & Quadratic\newline near a solution & Solution of nonlinear equations to machine precision \\
+\hline
+\end{tabular}
+\label{tblS:optimizers}
+\end{table*}
+
+The choice of the optimizer is mainly a question of memory (Table~\ref{tblS:optimizers}). Newton-type methods precondition the gradient with (an approximation of) the inverse Hessian and converge quadratically near a solution, but a dense approximation, which quasi-Newton methods also store, requires $\mathcal{O}(P^2)$ memory for $P$ parameters. For the present networks, this amounts to $1.4$--$1.8 \times 10^{10}$ entries, or about 110--150~GB in double precision, so dense Newton-type and quasi-Newton optimizers were not used. The limited-memory method L-BFGS was tested as a final stage of the soft-IC solver, where it lowered the training loss but raised the residual ratio at early times (Table~\ref{tblS:failure_modes}). First-order methods such as Adam need only $\mathcal{O}(P)$ memory but converge slowly on ill-conditioned problems.
+
+SOAP \cite{Vyas2025} lies between the two. It applies Adam in the eigenbasis of the Shampoo preconditioner \cite{Gupta2018}, which approximates the curvature layer by layer with Kronecker factors and requires only $\mathcal{O}(m^2 + n^2)$ memory for an $m \times n$ weight matrix. The soft-IC and hard-IC solvers use SOAP. The variant SS-eSOAP adds self-scaling and an adaptive basis update \cite{WangG2026}. Energy natural gradient methods \cite{Muller2023, Guzman2025} and self-scaled quasi-Newton methods \cite{Urban2025} have reached errors several orders of magnitude below those of Adam on PINN benchmarks, and efficient implementations have been applied to problems that include the Euler equations for high-speed flows \cite{Jnini2026}.\ifshort\else\ In the turbulent-flow computations of Wang et al.\ \cite{Wang2025}, SOAP was combined with residual-adaptive (PirateNet) architectures \cite{WangPirate2024}, self-adaptive loss weighting, causal training, and time marching with transfer learning between time windows, following the training practices compiled in Ref.~\cite{WangExpert2023}.\fi
+
+\ifshort\else % how far these lessons transfer
+The differences between the two problems limit how far these lessons transfer. The blow-up profiles are smooth, steady solutions of a self-similar ansatz and are sought to near machine precision. The RT flow is time dependent, develops a broadband spectrum, and is sensitive to initial conditions, so pointwise accuracy over a long horizon is neither achievable nor required. The targets are statistics such as $h(t)$, $\alpha(t)$, and the mean profiles, and the mesoscale structures that set them, such as the mushroom caps. Curvature-aware optimization and double precision address the conditioning of the problem in both cases. For RT mixing, they must be combined with measures that address its temporal structure, such as causal training and time marching, and with training that resolves the thin vortex sheets from which the mushroom caps form. Section~\ref{secS:remedies} tests several of these measures on the present problem.
+\fi
+
+\section{Videos}
+\label{secS:videos}
+
+Table~\ref{tblS:videos} lists the videos that accompany this article, all in MP4 format, in the order of the main text. The maps show the heavy-fluid mass fraction $Y_h$ with the height $x$ horizontal, unless stated otherwise.
+
+The iLES (Video~S1) show both interfaces on the finest grid. For the forward problem, Videos~S2--S4 compare the neural solvers with the iLES on $\Npts = 560$. The four panels give the iLES, the neural solver, the difference between them, and the mixing widths $h / \lambda_0$ of both. Beyond the validated window, the maps are framed in light gray, the time axis is shaded, and the width of the neural solver is faded. Video~S5 shows the vortex roll-up stage of the single mode.
+
+For the inverse problem, Videos~S6--S8 show the solutions of Section~6 fitted to four iLES snapshots ($\Npts = 560$) at $t / \tau_0 = 0.28$, 0.56, 0.85, and 1.13. Videos~S6 and~S7 run backward in time, with the same four panels and open circles at the snapshots, and Video~S8 follows the recovered interface during training.
+
+\begin{table}[h!]
+\footnotesize
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{Videos, with file names and contents.}
+\vspace{2pt}
+\begin{tabular}{L{0.05\textwidth}L{0.35\textwidth}L{0.55\textwidth}}
+\hline
+Video & File name & Content \\ \hline
+\noalign{\vspace{2pt}}
+\multicolumn{3}{l}{\textit{iLES}} \\[2pt]
+S1 & \texttt{iles\_single\_vs\_multimode\_N1120\_Yh.mp4} & Single mode (top) and multi-mode interface (bottom) on $\Npts = 1120$, to $t / \tau_0 = 4.40$. \\ \smallrowgap
+\multicolumn{3}{l}{\textit{Forward problem}} \\[2pt]
+S2 & \texttt{solver\_single\_vs\_iles.mp4} & Single mode, marching continued to $t / \tau_0 = 3.98$ (validated to 0.99). \\ \smallrowgap
+S3 & \texttt{solver\_single\_w20\_vs\_iles.mp4} & Single mode, windows of $\approx\nobreak 1.1\,\tau_0$, to $t / \tau_0 = 4.15$ (validated to 1.13). \\ \smallrowgap
+S4 & \texttt{solver\_multimode\_vs\_iles.mp4} & Multi-mode, marching continued to $t / \tau_0 = 3.89$ (validated to 0.85). \\ \smallrowgap
+S5 & \texttt{vortex\_rollup\_single\_Yh\_vorticity.mp4} & Vortex roll-up of the single mode around one spike, to $t / \tau_0 = 1.13$, with $Y_h$ (top) and the vorticity $\omega_z \tau_0$ (bottom) of the iLES, the marching solver, and the one $\approx\nobreak 1.1\,\tau_0$ window (Section~\ref{secS:vortex_rollup_diag}). \\ \smallrowgap
+\multicolumn{3}{l}{\textit{Inverse problem}} \\[2pt]
+S6 & \texttt{inverse\_N560\_reverse.mp4} & Single mode, backward in time to the recovered initial interface. \\ \smallrowgap
+S7 & \texttt{inverse\_multimode\_reverse.mp4} & Multi-mode, backward in time to the recovered initial interface. \\ \smallrowgap
+S8 & \texttt{inverse\_training\_IC\_multimode.mp4} & Multi-mode, recovered initial interface during training, with the amplitudes and the thickness $\Delta$ relative to the true values. \\
+\hline
+\end{tabular}
+\label{tblS:videos}
+\end{table}
+
+% The bibliography and its style are those of the main text, in submission/.
+\ifshort
+\bibliographystyle{elsarticle-num}
+\bibliography{cas-refs}
+\else
+\bibliographystyle{submission/elsarticle-num}
+\bibliography{submission/cas-refs}
+\fi
+
+\end{document}
